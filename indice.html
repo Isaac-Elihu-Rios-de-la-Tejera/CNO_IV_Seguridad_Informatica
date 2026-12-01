@@ -1,221 +1,530 @@
 <!DOCTYPE html>
 <html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#0f172a">
-    <meta name="description" content="Índice de actividades y proyectos de Seguridad Informática de la UPSLP.">
-    <title>Índice-Portafolio | Seguridad Informática</title>
-    <link rel="stylesheet" href="style.css">
-    <style>
-        .portfolio-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
-        .portfolio-link { display: grid; grid-template-columns: 88px minmax(0,1fr) auto; align-items: center; gap: 14px; padding: 13px 16px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-deep); text-decoration: none; color: var(--text); transition: background .15s, border-color .15s; }
-        .portfolio-link:hover { background: var(--surface-hover); border-color: var(--accent); color: var(--text); }
-        .portfolio-code { font-size: .82rem; font-weight: 750; color: var(--accent); }
-        .portfolio-name { font-weight: 550; line-height: 1.5; }
-        .portfolio-arrow { color: var(--accent); font-size: 1.2rem; }
-        .portfolio-stats { display: flex; flex-wrap: wrap; gap: 24px; margin-top: 16px; }
-        .portfolio-stats strong { color: var(--accent); font-size: 1.3rem; }
-        @media(max-width: 600px) { .portfolio-link { grid-template-columns: 66px minmax(0,1fr) auto; gap: 8px; padding: 12px; } .portfolio-name { font-size: .92rem; } }
-    </style>
-</head>
-<body>
-    <header class="site-header" id="inicio">
-        <div class="header-content">
-            <div class="header-title">
-                <p class="eyebrow">Universidad Politécnica de San Luis Potosí</p>
-                <h1>Índice-Portafolio</h1>
-                <h2>Seguridad Informática</h2>
-                <p class="header-summary">Ingeniería en Tecnologías de la Información · Evidencias académicas 2026</p>
-            </div>
-            <div class="lab-badge">
-                <span>Alumno</span>
-                <strong>Isaac Elihu Rios de la Tejera</strong>
-                <span>Matrícula: 184642</span>
-            </div>
-        </div>
-        <nav aria-label="Navegación del portafolio">
-            <ul>
-                <li><a href="index.html">Portafolio principal</a></li>
-                <li><a href="#inicio">Inicio del índice</a></li>
-                <li><a href="#actividades">Actividades</a></li>
-                <li><a href="#road">Road to Hall of Fame</a></li>
-                <li><a href="#pentesting">Pentesting</a></li>
-                <li><a href="#forense">Informática forense</a></li>
-                <li><a href="#proyectos">Proyectos</a></li>
-            </ul>
-        </nav>
-    </header>
-    <main class="report-main">
-        <section class="card">
-            <h2>Portafolio de evidencias</h2>
-            <p>Índice de los reportes, prácticas de laboratorio y proyectos de la asignatura de Seguridad Informática. Selecciona una actividad para consultar su desarrollo, evidencias y documentación.</p>
-            <div class="portfolio-stats">
-                <span><strong>15</strong> actividades</span>
-                <span><strong>3</strong> proyectos</span>
-                <span><strong>18</strong> entradas</span>
-            </div>
-        </section>
-        <section class="card parcial-section" id="actividades">
-            <h2>Actividades iniciales</h2>
-            <ul class="portfolio-list">
-                <li>
-                    <a class="portfolio-link" href="Actividad01.html" target="_blank" rel="noopener noreferrer">
-                        <span class="portfolio-code">Act.01</span>
-                        <span class="portfolio-name">Análisis en grupo de un ciberataque real y su impacto empresarial</span>
-                        <span class="portfolio-arrow" aria-hidden="true">↗</span>
-                    </a>
-                </li>
-                <li>
-                    <a class="portfolio-link" href="Actividad_3.html" target="_blank" rel="noopener noreferrer">
-                        <span class="portfolio-code">Act.03</span>
-                        <span class="portfolio-name">No presiones Esc... todavía</span>
-                        <span class="portfolio-arrow" aria-hidden="true">↗</span>
-                    </a>
-                </li>
-                <li>
-                    <a class="portfolio-link" href="Activdad 4.html" target="_blank" rel="noopener noreferrer">
-                        <span class="portfolio-code">Act.04</span>
-                        <span class="portfolio-name">Una página demasiado convincente</span>
-                        <span class="portfolio-arrow" aria-hidden="true">↗</span>
-                    </a>
-                </li>
-            </ul>
-        </section>
-        <section class="card parcial-section" id="road">
-            <h2>ROAD TO HALL OF FAME</h2>
-            <ul class="portfolio-list">
-                <li>
-                    <a class="portfolio-link" href="Actvidad 7.html" target="_blank" rel="noopener noreferrer">
-                        <span class="portfolio-code">Act.07</span>
-                        <span class="portfolio-name">LAB: FILE PATH TRAVERSAL SIMPLE CASE</span>
-                        <span class="portfolio-arrow" aria-hidden="true">↗</span>
-                    </a>
-                </li>
-                <li>
-                    <a class="portfolio-link" href="Actividad 8.html" target="_blank" rel="noopener noreferrer">
-                        <span class="portfolio-code">Act.08</span>
-                        <span class="portfolio-name">LAB: FILE PATH TRAVERSAL TRAVERSAL SEQUENCES BLOCKED WITH ABSOLUTE PATH BYPASS</span>
-                        <span class="portfolio-arrow" aria-hidden="true">↗</span>
-                    </a>
-                </li>
-                <li>
-                    <a class="portfolio-link" href="Actividad 9.html" target="_blank" rel="noopener noreferrer">
-                        <span class="portfolio-code">Act.09</span>
-                        <span class="portfolio-name">LAB: FILE PATH TRAVERSAL TRAVERSAL SEQUENCES STRIPPED NON-RECURSIVELY</span>
-                        <span class="portfolio-arrow" aria-hidden="true">↗</span>
-                    </a>
-                </li>
-                <li>
-                    <a class="portfolio-link" href="Actividad 10.html" target="_blank" rel="noopener noreferrer">
-                        <span class="portfolio-code">Act.10</span>
-                        <span class="portfolio-name">LAB: FILE PATH TRAVERSAL TRAVERSAL SEQUENCES STRIPPED WITH SUPERFLUOUS URL-DECODE</span>
-                        <span class="portfolio-arrow" aria-hidden="true">↗</span>
-                    </a>
-                </li>
-                <li>
-                    <a class="portfolio-link" href="Actividad 11.html" target="_blank" rel="noopener noreferrer">
-                        <span class="portfolio-code">Act.11</span>
-                        <span class="portfolio-name">LAB: FILE PATH TRAVERSAL VALIDATION OF START OF PATH</span>
-                        <span class="portfolio-arrow" aria-hidden="true">↗</span>
-                    </a>
-                </li>
-                <li>
-                    <a class="portfolio-link" href="Actividad 12.html" target="_blank" rel="noopener noreferrer">
-                        <span class="portfolio-code">Act.12</span>
-                        <span class="portfolio-name">LAB: FILE PATH TRAVERSAL VALIDATION OF FILE EXTENSION WITH NULL BYTE BYPASS</span>
-                        <span class="portfolio-arrow" aria-hidden="true">↗</span>
-                    </a>
-                </li>
-            </ul>
-        </section>
-        <section class="card parcial-section" id="pentesting">
-            <h2>Pentesting</h2>
-            <ul class="portfolio-list">
-                <li>
-                    <a class="portfolio-link" href="Actividad 13.html" target="_blank" rel="noopener noreferrer">
-                        <span class="portfolio-code">Act.13</span>
-                        <span class="portfolio-name">Red Team Report: pentesting My File Server 1</span>
-                        <span class="portfolio-arrow" aria-hidden="true">↗</span>
-                    </a>
-                </li>
-            </ul>
-        </section>
-        <section class="card parcial-section" id="forense">
-            <h2>Informática forense</h2>
-            <ul class="portfolio-list">
-                <li>
-                    <a class="portfolio-link" href="Actividad15.html" target="_blank" rel="noopener noreferrer">
-                        <span class="portfolio-code">Act.15</span>
-                        <span class="portfolio-name">La fotografía como testigo: extracción de metadatos GPS para geolocalización</span>
-                        <span class="portfolio-arrow" aria-hidden="true">↗</span>
-                    </a>
-                </li>
-                <li>
-                    <a class="portfolio-link" href="Actividad16.html" target="_blank" rel="noopener noreferrer">
-                        <span class="portfolio-code">Act.16</span>
-                        <span class="portfolio-name">La verdad en los bits: adquisición forense con FTK Imager</span>
-                        <span class="portfolio-arrow" aria-hidden="true">↗</span>
-                    </a>
-                </li>
-                <li>
-                    <a class="portfolio-link" href="Actividad17.html" target="_blank" rel="noopener noreferrer">
-                        <span class="portfolio-code">Act.17</span>
-                        <span class="portfolio-name">La memoria del crimen: extracción de evidencia de un volcado RAM</span>
-                        <span class="portfolio-arrow" aria-hidden="true">↗</span>
-                    </a>
-                </li>
-                <li>
-                    <a class="portfolio-link" href="Actividad18.html" target="_blank" rel="noopener noreferrer">
-                        <span class="portfolio-code">Act.18</span>
-                        <span class="portfolio-name">La investigación forense: la huella digital de un cibercriminal</span>
-                        <span class="portfolio-arrow" aria-hidden="true">↗</span>
-                    </a>
-                </li>
-                <li>
-                    <a class="portfolio-link" href="Actividad19.html" target="_blank" rel="noopener noreferrer">
-                        <span class="portfolio-code">Act.19</span>
-                        <span class="portfolio-name">Los primeros minutos cuentan: adquisición forense en escenas del crimen digital</span>
-                        <span class="portfolio-arrow" aria-hidden="true">↗</span>
-                    </a>
-                </li>
-            </ul>
-        </section>
-        <section class="card parcial-section" id="proyectos">
-            <h2>Proyectos</h2>
-            <ul class="portfolio-list">
-                <li>
-                    <a class="portfolio-link" href="PR01.html" target="_blank" rel="noopener noreferrer">
-                        <span class="portfolio-code">PR01</span>
-                        <span class="portfolio-name">De la teoría a la práctica: walkthrough en acción (guía y video)</span>
-                        <span class="portfolio-arrow" aria-hidden="true">↗</span>
-                    </a>
-                </li>
-                <li>
-                    <a class="portfolio-link" href="PR02.html" target="_blank" rel="noopener noreferrer">
-                        <span class="portfolio-code">PR02</span>
-                        <span class="portfolio-name">Blindando la información: gobernanza y cumplimiento</span>
-                        <span class="portfolio-arrow" aria-hidden="true">↗</span>
-                    </a>
-                </li>
-                <li>
-                    <a class="portfolio-link" href="PR03_Operacion_Narcos.html" target="_blank" rel="noopener noreferrer">
-                        <span class="portfolio-code">PR03</span>
-                        <span class="portfolio-name">Operación narcos: expediente Kowhai</span>
-                        <span class="portfolio-arrow" aria-hidden="true">↗</span>
-                    </a>
-                </li>
-            </ul>
-        </section>
-        <section class="card final-navigation">
-            <div class="buttons-row">
-                <a class="btn-evidence" href="index.html">Regresar al portafolio</a>
-                <a class="btn-evidence" href="#inicio">Volver arriba</a>
-            </div>
-        </section>
-    </main>
-    <footer class="site-footer">
-        <p>Portafolio de Seguridad Informática · UPSLP · 2026</p>
-    </footer>
-</body>
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <meta content="#0f172a" name="theme-color"/>
+  <meta content="Índice de actividades y proyectos de Seguridad Informática de la UPSLP." name="description"/>
+  <title>
+   Índice-Portafolio | Seguridad Informática
+  </title>
+  <link href="style.css" rel="stylesheet"/>
+  <style>
+   .portfolio-index .portfolio-list { list-style: none; display: grid; gap: .7rem; padding: 0; margin: .7rem 0 0; }
+        .portfolio-index .portfolio-entry { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: .7rem; border: 1px solid var(--border, #334155); background: var(--bg-color, #0f172a); border-radius: 12px; padding: .5rem; }
+        .portfolio-index main .portfolio-list .portfolio-link { min-width: 0; display: grid; grid-template-columns: 78px minmax(0,1fr) auto; align-items: center; gap: .65rem; padding: .7rem; border: 1px solid transparent; border-radius: 8px; background: transparent; color: var(--text-main, #f8fafc); text-decoration: none; }
+        .portfolio-index main .portfolio-list .portfolio-link:hover { background: var(--surface-hover, #24344c); border-color: var(--accent); }
+        .portfolio-index .portfolio-code { width: fit-content; color: #7dd3fc; background: #13334b; border-radius: 6px; padding: .3rem .55rem; font-size: .82rem; font-weight: 750; }
+        .portfolio-index .portfolio-name { font-weight: 550; line-height: 1.5; overflow-wrap: anywhere; }
+        .portfolio-index .portfolio-arrow { color: var(--accent); font-size: 1.2rem; }
+        .portfolio-index .portfolio-download { display: inline-flex; align-items: center; justify-content: center; gap: .45rem; min-height: 44px; white-space: nowrap; margin: 0; padding: .65rem .9rem; background: #12273a; color: #bae6fd; border: 1px solid #3c7290; border-radius: 8px; text-decoration: none; font-weight: 650; }
+        .portfolio-index .portfolio-download:hover { color: #071827; background: #bae6fd; border-color: #bae6fd; }
+        .portfolio-index .download-icon { font-weight: 750; font-size: 1.15em; }
+        .portfolio-index #proyectos .portfolio-entry { border-left: 3px solid var(--accent); }
+        .portfolio-index .portfolio-stats { display: flex; flex-wrap: wrap; gap: 24px; margin-top: 16px; }
+        .portfolio-index .portfolio-stats strong { color: var(--accent); font-size: 1.3rem; }
+        @media(max-width: 650px) {
+            .portfolio-index .portfolio-entry { grid-template-columns: minmax(0,1fr); gap: .35rem; }
+            .portfolio-index main .portfolio-list .portfolio-link { grid-template-columns: 66px minmax(0,1fr) auto; gap: .5rem; }
+            .portfolio-index .portfolio-download { justify-self: stretch; }
+            .portfolio-index .portfolio-name { font-size: .92rem; }
+        }
+  </style>
+ </head>
+ <body class="portfolio-index">
+  <header class="site-header" id="inicio">
+   <div class="header-content">
+    <div class="header-title">
+     <p class="eyebrow">
+      Universidad Politécnica de San Luis Potosí
+     </p>
+     <h1>
+      Índice-Portafolio
+     </h1>
+     <h2>
+      Seguridad Informática
+     </h2>
+     <p class="header-summary">
+      Ingeniería en Tecnologías de la Información · Evidencias académicas 2026
+     </p>
+    </div>
+    <div class="lab-badge">
+     <span>
+      Alumno
+     </span>
+     <strong>
+      Isaac Elihu Rios de la Tejera
+     </strong>
+     <span>
+      Matrícula: 184642
+     </span>
+    </div>
+   </div>
+   <nav aria-label="Navegación del portafolio">
+    <ul>
+     <li>
+      <a href="index.html">
+       Portafolio principal
+      </a>
+     </li>
+     <li>
+      <a href="#inicio">
+       Inicio del índice
+      </a>
+     </li>
+     <li>
+      <a href="#parcial1">
+       Parcial 1
+      </a>
+     </li>
+     <li>
+      <a href="#parcial2">
+       Parcial 2
+      </a>
+     </li>
+     <li>
+      <a href="#parcial3">
+       Parcial 3
+      </a>
+     </li>
+     <li>
+      <a href="#proyectos">
+       Proyectos
+      </a>
+     </li>
+    </ul>
+   </nav>
+  </header>
+  <main class="report-main">
+   <section class="card">
+    <h2>
+     Portafolio de evidencias
+    </h2>
+    <p>
+     Índice de los reportes, prácticas de laboratorio y proyectos de la asignatura de Seguridad Informática. Selecciona el título para consultar la actividad o utiliza el botón Descargar PDF para obtener su reporte.
+    </p>
+    <div class="portfolio-stats">
+     <span>
+      <strong>
+       15
+      </strong>
+      actividades
+     </span>
+     <span>
+      <strong>
+       3
+      </strong>
+      proyectos
+     </span>
+     <span>
+      <strong>
+       18
+      </strong>
+      entradas
+     </span>
+    </div>
+   </section>
+   <section class="card parcial-section" id="parcial1">
+    <h2>
+     Parcial 1 · Fundamentos de ciberseguridad
+    </h2>
+    <h3 class="subheading">
+     Actividades
+    </h3>
+    <ul class="portfolio-list">
+     <li class="portfolio-entry">
+      <a aria-label="Consultar Act.01: Análisis en grupo de un ciberataque real y su impacto empresarial" class="portfolio-link" href="Actividad01.html" rel="noopener noreferrer" target="_blank">
+       <span class="portfolio-code">
+        Act.01
+       </span>
+       <span class="portfolio-name">
+        Análisis en grupo de un ciberataque real y su impacto empresarial
+       </span>
+       <span aria-hidden="true" class="portfolio-arrow">
+        ↗
+       </span>
+      </a>
+      <!-- Ruta propuesta: sustituir href por el nombre real del reporte PDF si es diferente. -->
+      <a aria-label="Descargar reporte PDF de Act.01" class="btn-evidence portfolio-download" download="" href="Reporte_actividad1.pdf">
+       <span aria-hidden="true" class="download-icon">
+        ↓
+       </span>
+       Descargar PDF
+      </a>
+     </li>
+     <li class="portfolio-entry">
+      <a aria-label="Consultar Act.03: No presiones Esc... todavía" class="portfolio-link" href="Actividad_3.html" rel="noopener noreferrer" target="_blank">
+       <span class="portfolio-code">
+        Act.03
+       </span>
+       <span class="portfolio-name">
+        No presiones Esc... todavía
+       </span>
+       <span aria-hidden="true" class="portfolio-arrow">
+        ↗
+       </span>
+      </a>
+      <a aria-label="Descargar reporte PDF de Act.03" class="btn-evidence portfolio-download" download="" href="Actividad_3.pdf">
+       <span aria-hidden="true" class="download-icon">
+        ↓
+       </span>
+       Descargar PDF
+      </a>
+     </li>
+     <li class="portfolio-entry">
+      <a aria-label="Consultar Act.04: Una página demasiado convincente" class="portfolio-link" href="Activdad 4.html" rel="noopener noreferrer" target="_blank">
+       <span class="portfolio-code">
+        Act.04
+       </span>
+       <span class="portfolio-name">
+        Una página demasiado convincente
+       </span>
+       <span aria-hidden="true" class="portfolio-arrow">
+        ↗
+       </span>
+      </a>
+      <a aria-label="Descargar reporte PDF de Act.04" class="btn-evidence portfolio-download" download="" href="ACTIVIDAD 04—UNA PÁGINA DEMASIADO CONVINCENTE-184642.pdf">
+       <span aria-hidden="true" class="download-icon">
+        ↓
+       </span>
+       Descargar PDF
+      </a>
+     </li>
+    </ul>
+   </section>
+   <section class="card parcial-section" id="parcial2">
+    <h2>
+     Parcial 2 · Pentesting y sistemas de gestión de la seguridad
+    </h2>
+    <h3 class="subheading">
+     Actividades
+    </h3>
+    <ul class="portfolio-list">
+     <li class="portfolio-entry">
+      <a aria-label="Consultar Act.07: LAB: FILE PATH TRAVERSAL SIMPLE CASE" class="portfolio-link" href="Actvidad 7.html" rel="noopener noreferrer" target="_blank">
+       <span class="portfolio-code">
+        Act.07
+       </span>
+       <span class="portfolio-name">
+        LAB: FILE PATH TRAVERSAL SIMPLE CASE
+       </span>
+       <span aria-hidden="true" class="portfolio-arrow">
+        ↗
+       </span>
+      </a>
+      <a aria-label="Descargar reporte PDF de Act.07" class="btn-evidence portfolio-download" download="" href="Reporte_actividad7.pdf">
+       <span aria-hidden="true" class="download-icon">
+        ↓
+       </span>
+       Descargar PDF
+      </a>
+     </li>
+     <li class="portfolio-entry">
+      <a aria-label="Consultar Act.08: LAB: FILE PATH TRAVERSAL TRAVERSAL SEQUENCES BLOCKED WITH ABSOLUTE PATH BYPASS" class="portfolio-link" href="Actividad 8.html" rel="noopener noreferrer" target="_blank">
+       <span class="portfolio-code">
+        Act.08
+       </span>
+       <span class="portfolio-name">
+        LAB: FILE PATH TRAVERSAL TRAVERSAL SEQUENCES BLOCKED WITH ABSOLUTE PATH BYPASS
+       </span>
+       <span aria-hidden="true" class="portfolio-arrow">
+        ↗
+       </span>
+      </a>
+      <!-- Ruta propuesta: sustituir href por el nombre real del reporte PDF si es diferente. -->
+      <a aria-label="Descargar reporte PDF de Act.08" class="btn-evidence portfolio-download" download="" href="Reporte_actividad8.pdf">
+       <span aria-hidden="true" class="download-icon">
+        ↓
+       </span>
+       Descargar PDF
+      </a>
+     </li>
+     <li class="portfolio-entry">
+      <a aria-label="Consultar Act.09: LAB: FILE PATH TRAVERSAL TRAVERSAL SEQUENCES STRIPPED NON-RECURSIVELY" class="portfolio-link" href="Actividad 9.html" rel="noopener noreferrer" target="_blank">
+       <span class="portfolio-code">
+        Act.09
+       </span>
+       <span class="portfolio-name">
+        LAB: FILE PATH TRAVERSAL TRAVERSAL SEQUENCES STRIPPED NON-RECURSIVELY
+       </span>
+       <span aria-hidden="true" class="portfolio-arrow">
+        ↗
+       </span>
+      </a>
+      <a aria-label="Descargar reporte PDF de Act.09" class="btn-evidence portfolio-download" download="" href="Reporte_actividad9.pdf">
+       <span aria-hidden="true" class="download-icon">
+        ↓
+       </span>
+       Descargar PDF
+      </a>
+     </li>
+     <li class="portfolio-entry">
+      <a aria-label="Consultar Act.10: LAB: FILE PATH TRAVERSAL TRAVERSAL SEQUENCES STRIPPED WITH SUPERFLUOUS URL-DECODE" class="portfolio-link" href="Actividad 10.html" rel="noopener noreferrer" target="_blank">
+       <span class="portfolio-code">
+        Act.10
+       </span>
+       <span class="portfolio-name">
+        LAB: FILE PATH TRAVERSAL TRAVERSAL SEQUENCES STRIPPED WITH SUPERFLUOUS URL-DECODE
+       </span>
+       <span aria-hidden="true" class="portfolio-arrow">
+        ↗
+       </span>
+      </a>
+      <a aria-label="Descargar reporte PDF de Act.10" class="btn-evidence portfolio-download" download="" href="Reporte_actividad10.pdf">
+       <span aria-hidden="true" class="download-icon">
+        ↓
+       </span>
+       Descargar PDF
+      </a>
+     </li>
+     <li class="portfolio-entry">
+      <a aria-label="Consultar Act.11: LAB: FILE PATH TRAVERSAL VALIDATION OF START OF PATH" class="portfolio-link" href="Actividad 11.html" rel="noopener noreferrer" target="_blank">
+       <span class="portfolio-code">
+        Act.11
+       </span>
+       <span class="portfolio-name">
+        LAB: FILE PATH TRAVERSAL VALIDATION OF START OF PATH
+       </span>
+       <span aria-hidden="true" class="portfolio-arrow">
+        ↗
+       </span>
+      </a>
+      <a aria-label="Descargar reporte PDF de Act.11" class="btn-evidence portfolio-download" download="" href="Reporte_actividad11.pdf">
+       <span aria-hidden="true" class="download-icon">
+        ↓
+       </span>
+       Descargar PDF
+      </a>
+     </li>
+     <li class="portfolio-entry">
+      <a aria-label="Consultar Act.12: LAB: FILE PATH TRAVERSAL VALIDATION OF FILE EXTENSION WITH NULL BYTE BYPASS" class="portfolio-link" href="Actividad 12.html" rel="noopener noreferrer" target="_blank">
+       <span class="portfolio-code">
+        Act.12
+       </span>
+       <span class="portfolio-name">
+        LAB: FILE PATH TRAVERSAL VALIDATION OF FILE EXTENSION WITH NULL BYTE BYPASS
+       </span>
+       <span aria-hidden="true" class="portfolio-arrow">
+        ↗
+       </span>
+      </a>
+      <a aria-label="Descargar reporte PDF de Act.12" class="btn-evidence portfolio-download" download="" href="Reporte_actividad12.pdf">
+       <span aria-hidden="true" class="download-icon">
+        ↓
+       </span>
+       Descargar PDF
+      </a>
+     </li>
+     <li class="portfolio-entry">
+      <a aria-label="Consultar Act.13: Red Team Report: pentesting My File Server 1" class="portfolio-link" href="Actividad 13.html" rel="noopener noreferrer" target="_blank">
+       <span class="portfolio-code">
+        Act.13
+       </span>
+       <span class="portfolio-name">
+        Red Team Report: pentesting My File Server 1
+       </span>
+       <span aria-hidden="true" class="portfolio-arrow">
+        ↗
+       </span>
+      </a>
+      <!-- Ruta propuesta: sustituir href por el nombre real del reporte PDF si es diferente. -->
+      <a aria-label="Descargar reporte PDF de Act.13" class="btn-evidence portfolio-download" download="" href="Reporte_actividad13.pdf">
+       <span aria-hidden="true" class="download-icon">
+        ↓
+       </span>
+       Descargar PDF
+      </a>
+     </li>
+    </ul>
+   </section>
+   <section class="card parcial-section" id="parcial3">
+    <h2>
+     Parcial 3 · Informática forense
+    </h2>
+    <h3 class="subheading">
+     Actividades
+    </h3>
+    <ul class="portfolio-list">
+     <li class="portfolio-entry">
+      <a aria-label="Consultar Act.15: La fotografía como testigo: extracción de metadatos GPS para geolocalización" class="portfolio-link" href="Actividad15.html" rel="noopener noreferrer" target="_blank">
+       <span class="portfolio-code">
+        Act.15
+       </span>
+       <span class="portfolio-name">
+        La fotografía como testigo: extracción de metadatos GPS para geolocalización
+       </span>
+       <span aria-hidden="true" class="portfolio-arrow">
+        ↗
+       </span>
+      </a>
+      <a aria-label="Descargar reporte PDF de Act.15" class="btn-evidence portfolio-download" download="" href="Reporte_actividad15.pdf">
+       <span aria-hidden="true" class="download-icon">
+        ↓
+       </span>
+       Descargar PDF
+      </a>
+     </li>
+     <li class="portfolio-entry">
+      <a aria-label="Consultar Act.16: La verdad en los bits: adquisición forense con FTK Imager" class="portfolio-link" href="Actividad16.html" rel="noopener noreferrer" target="_blank">
+       <span class="portfolio-code">
+        Act.16
+       </span>
+       <span class="portfolio-name">
+        La verdad en los bits: adquisición forense con FTK Imager
+       </span>
+       <span aria-hidden="true" class="portfolio-arrow">
+        ↗
+       </span>
+      </a>
+      <!-- Ruta propuesta: sustituir href por el nombre real del reporte PDF si es diferente. -->
+      <a aria-label="Descargar reporte PDF de Act.16" class="btn-evidence portfolio-download" download="" href="Reporte_actividad16.pdf">
+       <span aria-hidden="true" class="download-icon">
+        ↓
+       </span>
+       Descargar PDF
+      </a>
+     </li>
+     <li class="portfolio-entry">
+      <a aria-label="Consultar Act.17: La memoria del crimen: extracción de evidencia de un volcado RAM" class="portfolio-link" href="Actividad17.html" rel="noopener noreferrer" target="_blank">
+       <span class="portfolio-code">
+        Act.17
+       </span>
+       <span class="portfolio-name">
+        La memoria del crimen: extracción de evidencia de un volcado RAM
+       </span>
+       <span aria-hidden="true" class="portfolio-arrow">
+        ↗
+       </span>
+      </a>
+      <a aria-label="Descargar reporte PDF de Act.17" class="btn-evidence portfolio-download" download="" href="Reporte_actividad17.pdf">
+       <span aria-hidden="true" class="download-icon">
+        ↓
+       </span>
+       Descargar PDF
+      </a>
+     </li>
+     <li class="portfolio-entry">
+      <a aria-label="Consultar Act.18: La investigación forense: la huella digital de un cibercriminal" class="portfolio-link" href="Actividad18.html" rel="noopener noreferrer" target="_blank">
+       <span class="portfolio-code">
+        Act.18
+       </span>
+       <span class="portfolio-name">
+        La investigación forense: la huella digital de un cibercriminal
+       </span>
+       <span aria-hidden="true" class="portfolio-arrow">
+        ↗
+       </span>
+      </a>
+      <!-- Ruta propuesta: sustituir href por el nombre real del reporte PDF si es diferente. -->
+      <a aria-label="Descargar reporte PDF de Act.18" class="btn-evidence portfolio-download" download="" href="Reporte_actividad18.pdf">
+       <span aria-hidden="true" class="download-icon">
+        ↓
+       </span>
+       Descargar PDF
+      </a>
+     </li>
+     <li class="portfolio-entry">
+      <a aria-label="Consultar Act.19: Los primeros minutos cuentan: adquisición forense en escenas del crimen digital" class="portfolio-link" href="Actividad19.html" rel="noopener noreferrer" target="_blank">
+       <span class="portfolio-code">
+        Act.19
+       </span>
+       <span class="portfolio-name">
+        Los primeros minutos cuentan: adquisición forense en escenas del crimen digital
+       </span>
+       <span aria-hidden="true" class="portfolio-arrow">
+        ↗
+       </span>
+      </a>
+      <a aria-label="Descargar reporte PDF de Act.19" class="btn-evidence portfolio-download" download="" href="Reporte_actividad19.pdf">
+       <span aria-hidden="true" class="download-icon">
+        ↓
+       </span>
+       Descargar PDF
+      </a>
+     </li>
+    </ul>
+   </section>
+   <section class="card parcial-section" id="proyectos">
+    <h2>
+     Proyectos
+    </h2>
+    <ul class="portfolio-list">
+     <li class="portfolio-entry">
+      <a aria-label="Consultar PR01: De la teoría a la práctica: walkthrough en acción (guía y video)" class="portfolio-link" href="PR01.html" rel="noopener noreferrer" target="_blank">
+       <span class="portfolio-code">
+        PR01
+       </span>
+       <span class="portfolio-name">
+        De la teoría a la práctica: walkthrough en acción (guía y video)
+       </span>
+       <span aria-hidden="true" class="portfolio-arrow">
+        ↗
+       </span>
+      </a>
+      <!-- Ruta propuesta: sustituir href por el nombre real del reporte PDF si es diferente. -->
+      <a aria-label="Descargar reporte PDF de PR01" class="btn-evidence portfolio-download" download="" href="PR01.pdf">
+       <span aria-hidden="true" class="download-icon">
+        ↓
+       </span>
+       Descargar PDF
+      </a>
+     </li>
+     <li class="portfolio-entry">
+      <a aria-label="Consultar PR02: Blindando la información: gobernanza y cumplimiento" class="portfolio-link" href="PR02.html" rel="noopener noreferrer" target="_blank">
+       <span class="portfolio-code">
+        PR02
+       </span>
+       <span class="portfolio-name">
+        Blindando la información: gobernanza y cumplimiento
+       </span>
+       <span aria-hidden="true" class="portfolio-arrow">
+        ↗
+       </span>
+      </a>
+      <!-- Ruta propuesta: sustituir href por el nombre real del reporte PDF si es diferente. -->
+      <a aria-label="Descargar reporte PDF de PR02" class="btn-evidence portfolio-download" download="" href="PR02.pdf">
+       <span aria-hidden="true" class="download-icon">
+        ↓
+       </span>
+       Descargar PDF
+      </a>
+     </li>
+     <li class="portfolio-entry">
+      <a aria-label="Consultar PR03: Operación narcos: expediente Kowhai" class="portfolio-link" href="PR03_Operacion_Narcos.html" rel="noopener noreferrer" target="_blank">
+       <span class="portfolio-code">
+        PR03
+       </span>
+       <span class="portfolio-name">
+        Operación narcos: expediente Kowhai
+       </span>
+       <span aria-hidden="true" class="portfolio-arrow">
+        ↗
+       </span>
+      </a>
+      <a aria-label="Descargar reporte PDF de PR03" class="btn-evidence portfolio-download" download="" href="PR03_Expediente_Kowhai_Entrega_Final.pdf">
+       <span aria-hidden="true" class="download-icon">
+        ↓
+       </span>
+       Descargar PDF
+      </a>
+     </li>
+    </ul>
+   </section>
+   <section class="card final-navigation">
+    <div class="buttons-row">
+     <a class="btn-evidence" href="index.html">
+      Regresar al portafolio
+     </a>
+     <a class="btn-evidence" href="#inicio">
+      Volver arriba
+     </a>
+    </div>
+   </section>
+  </main>
+  <footer class="site-footer">
+   <p>
+    Portafolio de Seguridad Informática · UPSLP · 2026
+   </p>
+  </footer>
+ </body>
 </html>
