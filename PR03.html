@@ -1,12 +1,111 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bunenas
-    </title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PR03 | Operación Narcos: Expediente Kowhai</title>
+<meta name="description" content="Proyecto 3 de informática forense: expediente Kowhai, evidencias y reporte.">
+<link rel="stylesheet" href="style.css">
+<style>
+  #pr03 { --pr03-accent:#5b4a87; --pr03-border:rgba(128,128,128,.3); max-width:1050px; margin:auto; padding:22px 18px 80px; line-height:1.65; font-family:inherit; color:inherit; }
+  #pr03 *,#pr03 *::before,#pr03 *::after {box-sizing:border-box}
+  #pr03 h1 {font-size:clamp(1.6rem,3vw,2.25rem);line-height:1.25;margin:.5em 0}
+  #pr03 h2 {font-size:1.4rem;margin:1.8rem 0 .8rem}
+  #pr03 h3 {font-size:1.14rem;margin:1.4rem 0 .5rem}
+  #pr03 h4 {font-size:1.03rem;line-height:1.45;margin:0 0 .4rem}
+  #pr03 .pr03-meta{display:flex;flex-wrap:wrap;gap:.35rem 1.5rem;margin:1.2rem 0}
+  #pr03 .pr03-meta p{margin:0}
+  #pr03 .pr03-toolbar{display:flex;flex-wrap:wrap;gap:.75rem;margin:1.5rem 0;padding:.9rem 0;border-top:1px solid var(--pr03-border);border-bottom:1px solid var(--pr03-border)}
+  #pr03 .pr03-btn{display:inline-block;padding:.52rem .9rem;border:1px solid var(--pr03-border);border-radius:7px;text-decoration:none;font-weight:600}
+  #pr03 .pr03-btn:hover,#pr03 .pr03-btn:focus{outline:2px solid var(--pr03-accent);outline-offset:2px}
+  #pr03 .pr03-question{padding:1rem 0;border-bottom:1px solid var(--pr03-border)}
+  #pr03 .pr03-question p{margin:.5rem 0;overflow-wrap:anywhere}
+  #pr03 .pr03-fig{margin:1.15rem 0 1.6rem;max-width:100%}
+  #pr03 .pr03-fig a{display:block}
+  #pr03 .pr03-fig img{display:block;width:100%;height:auto;object-fit:contain;border:1px solid var(--pr03-border);border-radius:6px}
+  #pr03 .pr03-fig figcaption{font-size:.88rem;opacity:.86;text-align:center;margin:.45rem 0}
+  #pr03 .pr03-note{border-left:3px solid var(--pr03-accent);padding:.45rem .8rem;margin:1rem 0}
+  #pr03 .pr03-pdf-frame{width:100%;height:640px;border:1px solid var(--pr03-border);border-radius:6px;margin-top:1rem}
+  #pr03 a{overflow-wrap:anywhere}
+  @media(max-width:600px){#pr03{padding:16px 12px 50px}#pr03 .pr03-pdf-frame{height:420px}}
+  @media print{#pr03 .pr03-toolbar,#pr03 .pr03-pdf-frame{display:none}#pr03 .pr03-fig{break-inside:avoid}}
+</style>
 </head>
 <body>
-    
+<main id="pr03" class="container proyecto portafolio">
+<header>
+<a class="pr03-btn" href="../index.html">← Regresar al portafolio</a>
+<h1>PR03. Operación narcos: expediente Kowhai.</h1>
+<div class="pr03-meta"><p><strong>Apellidos:</strong> Ríos de la Tejera</p><p><strong>Nombre(s):</strong> Isaac Elihu</p><p><strong>Matrícula:</strong> 184642</p><p><strong>Fecha:</strong> 01/12/2026</p></div>
+<nav class="pr03-toolbar" aria-label="Navegar el proyecto"><a href="#parte1">Parte I</a><a href="#parte2">Parte II</a><a href="#conclusion">Conclusión</a><a href="#bibliografia">Bibliografía</a><a class="pr03-btn" href="PR03_Expediente_Kowhai_Documentado.pdf" download>Descargar reporte PDF</a></nav>
+</header>
+<section id="intro"><h2>Introducción.</h2><p>Una operación internacional alertó sobre posibles sustancias ilícitas en Nueva Zelanda. El expediente investiga información relacionada con Steve Kowhai y la computadora recuperada en Petone.</p><h2>Actividad</h2><p>Se examinó la imagen Narcos-1 con FTK Imager 4.3.1.1. Se exportaron archivos y se obtuvieron hashes MD5 mediante PowerShell. Las capturas se conservaron completas.</p><p class="pr03-note"><strong>Nota de fuentes:</strong> las preguntas 1, 3 y 4 se respondieron brevemente con documentación pública, no comprobada directamente en Narcos-1. El segundo navegador continúa por confirmar; las fechas NZDT dependen de la zona horaria de FTK Imager.</p></section>
+<section id="parte1"><h2>Parte I. Extracción e identificación de evidencia digital</h2>
+<h3>I. Sistema operativo y navegación</h3>
+<article class="pr03-question" id="pregunta1"><h4>1. ¿Qué edición y versión de Windows se encuentran instaladas en el equipo? Indica el artefacto donde se obtiene la información.</h4><p><strong>Respuesta:</strong> Windows 10 Pro, versión 1809 (según estudios externos del conjunto Narcos-1). Artefacto: C:\Windows\System32\config\SOFTWARE, clave Microsoft\Windows NT\CurrentVersion. Dato documental, no verificado en nuestro registro.</p>
+</article>
+<article class="pr03-question" id="pregunta2"><h4>2. ¿Cuál es el nombre de la carpeta del perfil principal y cuál es su ruta absoluta?</h4><p><strong>Respuesta:</strong> Steve. Ruta: C:\Users\Steve.</p>
+<figure class="pr03-fig" id="imagen1"><a href="PR03Imagen1.png" target="_blank" rel="noopener" title="Abrir captura de pantalla completa"><img src="PR03Imagen1.png" alt="Captura completa 1: Perfil principal Steve en Users." loading="lazy" decoding="async"></a><figcaption>Figura 1. Perfil principal Steve en Users.</figcaption></figure>
+</article>
+<article class="pr03-question" id="pregunta3"><h4>3. ¿Cuál es la ruta de la clave UserAssist que registra actividad de programas en el perfil principal?</h4><p><strong>Respuesta:</strong> Archivo: C:\Users\Steve\NTUSER.DAT. Clave: HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\UserAssist. Ruta documentada; no se examinó la clave dentro del archivo.</p>
+</article>
+<article class="pr03-question" id="pregunta4"><h4>4. ¿Qué dos navegadores presentan artefactos de actividad? Identifica el archivo o base de datos del historial de cada uno.</h4><p><strong>Respuesta:</strong> Chrome (comprobado): C:\Users\Steve\AppData\Local\Google\Chrome\User Data\Default\History. Otro navegador posible: Internet Explorer o Edge heredado, cuyo historial puede estar en C:\Users\Steve\AppData\Local\Microsoft\Windows\WebCache\WebCacheV01.dat. No se comprobó el segundo en Narcos-1.</p>
+<figure class="pr03-fig" id="imagen2"><a href="PR03Imagen2.png" target="_blank" rel="noopener" title="Abrir captura de pantalla completa"><img src="PR03Imagen2.png" alt="Captura completa 2: Archivo History de Chrome." loading="lazy" decoding="async"></a><figcaption>Figura 2. Archivo History de Chrome.</figcaption></figure>
+</article>
+<article class="pr03-question" id="pregunta5"><h4>5. ¿Cuál es el hash MD5 del archivo History del perfil predeterminado de Chrome?</h4><p><strong>Respuesta:</strong> F3F979C6DEE9FBB7CBDF5818AAA4B723.</p>
+</article>
+<h3>II. Documentos, imágenes y metadatos</h3>
+<article class="pr03-question" id="pregunta6"><h4>6. ¿Cuál es la ruta absoluta del archivo airport crystals.jpg?</h4><p><strong>Respuesta:</strong> C:\Users\Steve\Documents\Misc\airport crystals.jpg.</p>
+<figure class="pr03-fig" id="imagen3"><a href="PR03Imagen3.png" target="_blank" rel="noopener" title="Abrir captura de pantalla completa"><img src="PR03Imagen3.png" alt="Captura completa 3: airport crystals.jpg y ruta regional." loading="lazy" decoding="async"></a><figcaption>Figura 3. airport crystals.jpg y ruta regional.</figcaption></figure>
+</article>
+<article class="pr03-question" id="pregunta7"><h4>7. ¿Cuál es la fecha y hora de creación de airport crystals.jpg (NZDT)?</h4><p><strong>Respuesta:</strong> FTK Imager muestra 30/01/2019, 09:25:18 p. m. Si ese valor está en UTC, equivale a 31/01/2019, 10:25:18 a. m. NZDT. Falta verificar la zona horaria configurada en FTK Imager.</p>
+<figure class="pr03-fig" id="imagen4"><a href="PR03Imagen4.png" target="_blank" rel="noopener" title="Abrir captura de pantalla completa"><img src="PR03Imagen4.png" alt="Captura completa 4: Fecha de creación de airport crystals.jpg en Properties." loading="lazy" decoding="async"></a><figcaption>Figura 4. Fecha de creación de airport crystals.jpg en Properties.</figcaption></figure>
+</article>
+<article class="pr03-question" id="pregunta8"><h4>8. ¿Cuál es el hash MD5 completo de dropoff.jpg?</h4><p><strong>Respuesta:</strong> 7FEB763BEBE42C3A3464C9EE3BB1D3E8.</p>
+<figure class="pr03-fig" id="imagen5"><a href="PR03Imagen5.png" target="_blank" rel="noopener" title="Abrir captura de pantalla completa"><img src="PR03Imagen5.png" alt="Captura completa 5: dropoff.jpg: ubicación Eastbourne Library." loading="lazy" decoding="async"></a><figcaption>Figura 5. dropoff.jpg: ubicación Eastbourne Library.</figcaption></figure>
+</article>
+<article class="pr03-question" id="pregunta9"><h4>9. ¿Cuál es la fecha y hora de última modificación de dropoff.jpg (NZDT)?</h4><p><strong>Respuesta:</strong> FTK Imager muestra 02/02/2019, 01:06:06 a. m. Si está en UTC, equivale a 02/02/2019, 02:06:06 p. m. NZDT. Falta verificar la zona horaria configurada.</p>
+<figure class="pr03-fig" id="imagen6"><a href="PR03Imagen6.png" target="_blank" rel="noopener" title="Abrir captura de pantalla completa"><img src="PR03Imagen6.png" alt="Captura completa 6: Última modificación de dropoff.jpg en Properties." loading="lazy" decoding="async"></a><figcaption>Figura 6. Última modificación de dropoff.jpg en Properties.</figcaption></figure>
+</article>
+<article class="pr03-question" id="pregunta10"><h4>10. ¿Cuál es el nombre exacto y la ruta del archivo de imagen relacionado con reservaciones de vuelo en Documents\Misc?</h4><p><strong>Respuesta:</strong> flightbookings.PNG. Ruta: C:\Users\Steve\Documents\Misc\flightbookings.PNG.</p>
+<figure class="pr03-fig" id="imagen7"><a href="PR03Imagen7.png" target="_blank" rel="noopener" title="Abrir captura de pantalla completa"><img src="PR03Imagen7.png" alt="Captura completa 7: flightbookings.PNG: itinerario de vuelo." loading="lazy" decoding="async"></a><figcaption>Figura 7. flightbookings.PNG: itinerario de vuelo.</figcaption></figure>
+</article>
+<article class="pr03-question" id="pregunta11"><h4>11. ¿Cuál es el hash MD5 del archivo Method run.jpg?</h4><p><strong>Respuesta:</strong> 69B225BC0EF5A0C003F1E2A6646AAF92.</p>
+<figure class="pr03-fig" id="imagen8"><a href="PR03Imagen8.png" target="_blank" rel="noopener" title="Abrir captura de pantalla completa"><img src="PR03Imagen8.png" alt="Captura completa 8: Method run.jpg: mapa y ruta." loading="lazy" decoding="async"></a><figcaption>Figura 8. Method run.jpg: mapa y ruta.</figcaption></figure>
+</article>
+<h3>III. Programas y otros artefactos</h3>
+<article class="pr03-question" id="pregunta12"><h4>12. ¿Cuál es el hash MD5 completo de BNE.png?</h4><p><strong>Respuesta:</strong> DFFA98BDD7371D1806ADB09DB27BA283. Archivo en C:\Users\Steve\Downloads\Misc\BNE.png.</p>
+<figure class="pr03-fig" id="imagen9"><a href="PR03Imagen9.png" target="_blank" rel="noopener" title="Abrir captura de pantalla completa"><img src="PR03Imagen9.png" alt="Captura completa 9: BNE.png en Downloads\Misc." loading="lazy" decoding="async"></a><figcaption>Figura 9. BNE.png en Downloads\Misc.</figcaption></figure>
+<figure class="pr03-fig" id="imagen10"><a href="PR03Imagen10.png" target="_blank" rel="noopener" title="Abrir captura de pantalla completa"><img src="PR03Imagen10.png" alt="Captura completa 10: Cuatro hashes MD5 calculados en PowerShell." loading="lazy" decoding="async"></a><figcaption>Figura 10. Cuatro hashes MD5 calculados en PowerShell.</figcaption></figure>
+</article>
+<article class="pr03-question" id="pregunta13"><h4>13. ¿Cuál es el nombre, ruta y MD5 del instalador de una herramienta de esteganografía en Downloads?</h4><p><strong>Respuesta:</strong> Image Steganography 1.5.2 Setup.exe, en C:\Users\Steve\Downloads. MD5: C9B7C382DEA6D7F45AE1BF43786C0B69.</p>
+<figure class="pr03-fig" id="imagen11"><a href="PR03Imagen11.png" target="_blank" rel="noopener" title="Abrir captura de pantalla completa"><img src="PR03Imagen11.png" alt="Captura completa 11: Instaladores de esteganografía y TrueCrypt." loading="lazy" decoding="async"></a><figcaption>Figura 11. Instaladores de esteganografía y TrueCrypt.</figcaption></figure>
+<figure class="pr03-fig" id="imagen12"><a href="PR03Imagen12.png" target="_blank" rel="noopener" title="Abrir captura de pantalla completa"><img src="PR03Imagen12.png" alt="Captura completa 12: Nombre completo y MD5 del instalador de esteganografía." loading="lazy" decoding="async"></a><figcaption>Figura 12. Nombre completo y MD5 del instalador de esteganografía.</figcaption></figure>
+</article>
+<article class="pr03-question" id="pregunta14"><h4>14. ¿Cuál es el nombre y la ruta del instalador de una herramienta de cifrado encontrado en Downloads?</h4><p><strong>Respuesta:</strong> TrueCrypt Setup 7.1a.exe. Ruta: C:\Users\Steve\Downloads\TrueCrypt Setup 7.1a.exe.</p>
+</article>
+<article class="pr03-question" id="pregunta15"><h4>15. ¿Cuáles son las rutas de la caché de Discord y de ActivitiesCache.db utilizada por Windows Timeline?</h4><p><strong>Respuesta:</strong> Caché de Discord: C:\Users\Steve\AppData\Roaming\Discord\Cache. Windows Timeline: C:\Users\Steve\AppData\Local\ConnectedDevicesPlatform\2418c0082017486a\ActivitiesCache.db.</p>
+<figure class="pr03-fig" id="imagen13"><a href="PR03Imagen13.png" target="_blank" rel="noopener" title="Abrir captura de pantalla completa"><img src="PR03Imagen13.png" alt="Captura completa 13: Ruta y contenido de caché de Discord." loading="lazy" decoding="async"></a><figcaption>Figura 13. Ruta y contenido de caché de Discord.</figcaption></figure>
+<figure class="pr03-fig" id="imagen14"><a href="PR03Imagen14.png" target="_blank" rel="noopener" title="Abrir captura de pantalla completa"><img src="PR03Imagen14.png" alt="Captura completa 14: Ubicación de ActivitiesCache.db de Windows Timeline." loading="lazy" decoding="async"></a><figcaption>Figura 14. Ubicación de ActivitiesCache.db de Windows Timeline.</figcaption></figure>
+</article>
+</section>
+<section id="parte2"><h2>Parte II. Investigación, interpretación y análisis del caso</h2>
+<article class="pr03-question" id="pregunta16"><h4>16. Examina flightbookings, BNE.png y dropoff.jpg. ¿Qué coincidencias sobre lugares, desplazamientos o logística identificas?</h4><p><strong>Respuesta:</strong> flightbookings.PNG muestra una propuesta de vuelos Brisbane–Wellington (16/02/2019) y regreso (23/02/2019) para dos personas. BNE.png alude a Brisbane y dropoff.jpg ubica Eastbourne Library. Los lugares son compatibles con el escenario, pero no prueban compra de boletos ni entrega.</p>
+</article>
+<article class="pr03-question" id="pregunta17"><h4>17. Contrasta airport crystals.jpg y Method run.jpg con un registro de actividad del equipo. ¿Qué interpretación sobre su finalidad puede sostenerse?</h4><p><strong>Respuesta:</strong> Las dos imágenes muestran rutas en la región de Wellington y Lower Hutt. Podrían servir para planear desplazamientos. No se contrastaron con un registro de actividad verificable, por lo que su finalidad sigue sin confirmarse.</p>
+</article>
+<article class="pr03-question" id="pregunta18"><h4>18. ¿Qué evidencia permite afirmar que Discord estuvo presente o fue utilizado en el equipo? ¿Qué no puede concluirse sobre conversaciones, interlocutores o autoría sin recuperar mensajes verificables?</h4><p><strong>Respuesta:</strong> Se localizaron DiscordSetup.exe, la carpeta Discord y archivos de caché en el perfil Steve. Esto prueba presencia de artefactos del programa; no permite identificar mensajes, participantes, autoría ni conversaciones específicas.</p>
+</article>
+<article class="pr03-question" id="pregunta19"><h4>19. Analiza los indicios de herramientas de esteganografía y cifrado. Diferencia descarga, instalación, ejecución y uso efectivo; explica qué artefactos respaldan cada nivel.</h4><p><strong>Respuesta:</strong> Se encontraron instaladores de Image Steganography y TrueCrypt en Downloads. Su presencia no confirma por sí sola origen de descarga, instalación, ejecución ni uso efectivo. Para esos niveles faltarían registros de instalación, Prefetch/UserAssist y archivos de salida.</p>
+</article>
+<article class="pr03-question" id="pregunta20"><h4>20. Formula una hipótesis sobre la relación del equipo con los hechos investigados y una explicación alternativa. Sustenta el análisis con cuatro hallazgos y señala dos evidencias adicionales necesarias.</h4><p><strong>Respuesta:</strong> Hipótesis: el equipo reunió información para posibles desplazamientos. Hallazgos: (1) itinerario Brisbane–Wellington, (2) ubicación de Eastbourne Library, (3) rutas por Petone/Lower Hutt y (4) instaladores de esteganografía y cifrado. Alternativa: recopilación personal o turística. Faltan (a) registros de actividad que vinculen los archivos con usuarios y fechas y (b) comunicaciones verificables.</p>
+</article>
+</section>
+<section id="conclusion"><h2>Conclusión.</h2><p>Se identificaron archivos de vuelos y rutas, herramientas descargadas y artefactos de Discord y Windows Timeline. Se documentaron cinco hashes MD5. La edición de Windows y la ruta UserAssist se documentaron externamente; el segundo navegador y algunos registros de actividad no fueron verificados directamente.</p></section>
+<section id="bibliografia"><h2>Bibliografía.</h2><p>Garfinkel, S., Farrell, P., Roussev, V. y Dinolt, G. (2009). <em>Bringing Science to Digital Forensics with Standardized Forensic Corpora.</em> DFRWS, Montreal. <a href="https://simson.net/clips/academic/2009.DFRWS.Corpora.pdf">Artículo académico</a>.</p><p>Digital Corpora. (s. f.). <em>2019 Narcos (escenario de práctica).</em> <a href="https://digitalcorpora.org/corpora/scenarios/2019-narcos/">Ficha del escenario</a>.</p></section>
+<section id="fuentesadicionales"><h2>Fuentes complementarias (preguntas 1, 3 y 4)</h2><p>Beltrán Vicente, K. K. y Perdomo Meneses, F. H. (2022). <a href="https://repository.unipiloto.edu.co/handle/20.500.12277/12101">Caso forense Narcos 2019</a> (Windows 10 Pro).</p><p>EL. <a href="https://github.com/threatroute66/EL/blob/main/docs/evidence_datasets.md">Evidence Datasets, B2: Narcos 2019</a> (versión 1809).</p><p>Windows Forensics. <a href="https://www.windowsforensics.app/en/artifacts/userassist">UserAssist Cheat Sheet</a>.</p><p>BrowserForensics. <a href="https://www.browserforensics.app/en/blog/internet-explorer-history-forensics">Internet Explorer and legacy Edge history forensics</a>.</p></section>
+<section id="pdf"><h2>Reporte final en PDF</h2><p><a class="pr03-btn" href="PR03_Expediente_Kowhai_Documentado.pdf" download>Descargar PDF</a> <a class="pr03-btn" href="PR03_Expediente_Kowhai_Documentado.docx" download>Descargar Word</a></p><iframe class="pr03-pdf-frame" src="PR03_Expediente_Kowhai_Documentado.pdf" title="Reporte actualizado PR03" loading="lazy"></iframe></section>
+<footer><p><a class="pr03-btn" href="../index.html">← Volver al portafolio principal</a></p></footer>
+</main>
 </body>
 </html>
