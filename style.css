@@ -245,3 +245,63 @@ figcaption {
     }
 
 }
+
+
+/* ===== Mejoras del portafolio: accesos, proyectos e índice ===== */
+:root {
+    --border: #334155;
+    --surface-deep: #111c31;
+    --surface-hover: #24344c;
+    --text: var(--text-main);
+}
+html { scroll-behavior: smooth; scroll-padding-top: 1.25rem; }
+nav ul { flex-wrap: wrap; gap: .55rem; }
+nav a { display: inline-block; }
+nav a:hover, nav a.active, .btn-evidence:hover { color: #071827; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+.buttons-row, .evidence-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem; }
+.btn-evidence { display: inline-flex; align-items: center; justify-content: center; gap: .6rem; padding: .65rem 1.05rem; min-height: 44px; border-radius: 9px; font-size: .92rem; font-weight: 650; line-height: 1.4; transition: background .18s, color .18s, border-color .18s, box-shadow .18s; }
+.btn-evidence:hover { box-shadow: 0 4px 14px #38bdf822; }
+.portfolio-home .parcial-section { margin-top: 0; padding: 1.5rem; border-top: 1px solid #334155; }
+.portfolio-home .evidence-item { padding: 1.3rem 1.45rem; border: 1px solid #334155; border-left: 3px solid var(--accent); border-radius: 12px; margin-bottom: 1rem; transition: border-color .18s, background .18s; }
+.portfolio-home .evidence-item:last-child { margin-bottom: 0; }
+.portfolio-home .evidence-item:hover { border-color: #46708b; background: #111c31; }
+.portfolio-home .evidence-item h4 { font-size: 1.08rem; line-height: 1.5; margin: 0 0 .75rem; overflow-wrap: anywhere; }
+.portfolio-home .evidence-item p { color: #cbd5e1; }
+.portfolio-home .evidence-item p strong { color: var(--text-main); }
+.portfolio-home .evidence-tools { padding: .8rem 1rem; background: #1e293b; border-radius: 8px; font-size: .92rem; }
+.portfolio-home .evidence-actions { margin-top: 1rem; }
+.portfolio-home .evidence-actions .btn-evidence { margin-top: 0; }
+.portfolio-home .btn-activity { background: var(--accent); color: #071827; border-color: var(--accent); }
+.portfolio-home .btn-activity:hover { background: #7dd3fc; border-color: #7dd3fc; }
+.portfolio-home .btn-pdf { color: #bae6fd; background: #12273a; border-color: #3c7290; }
+.portfolio-home .btn-pdf:hover { color: #071827; background: #bae6fd; border-color: #bae6fd; }
+.action-icon { font-size: 1.15em; font-weight: 700; }
+.portfolio-home .project-item { background: #12263a; border-left-width: 4px; }
+.portfolio-home .project-item h4 { color: #bae6fd; }
+.portfolio-home #indice { background: linear-gradient(110deg, #1e293b, #132a40); }
+/* Los enlaces del índice general conservan su estructura y ganan contraste. */
+main .portfolio-list { list-style: none; display: grid; gap: .65rem; margin: .5rem 0 1.25rem; padding: 0; }
+main .portfolio-list .portfolio-link { display: grid; grid-template-columns: 88px minmax(0, 1fr) auto; align-items: center; gap: 1rem; background: #0f172a; border: 1px solid #334155; border-radius: 10px; padding: .85rem 1rem; color: var(--text-main); text-decoration: none; transition: background .18s, border-color .18s; }
+main .portfolio-list .portfolio-link:hover { background: #19354c; border-color: var(--accent); color: var(--text-main); }
+main .portfolio-code { display: inline-block; width: fit-content; background: #13334b; color: #7dd3fc; border-radius: 6px; padding: .3rem .55rem; font-weight: 700; }
+main .portfolio-name { overflow-wrap: anywhere; }
+main .portfolio-arrow { color: var(--accent); font-size: 1.3rem; }
+main .portfolio-list .portfolio-link[href^="PR"] { border-left: 3px solid var(--accent); background: #12263a; }
+@media (max-width: 768px) {
+    header { padding: 1.5rem 5%; }
+    main { padding: 1.25rem 4%; }
+    nav ul { gap: .35rem; }
+    nav a { padding: .45rem .6rem; font-size: .9rem; }
+    .portfolio-home .parcial-section, .portfolio-home .card { padding: 1rem; }
+    .portfolio-home .evidence-item { padding: 1rem; }
+    main .portfolio-list .portfolio-link { grid-template-columns: 68px minmax(0,1fr) auto; gap: .55rem; padding: .7rem; }
+}
+@media (max-width: 420px) {
+    .portfolio-home .evidence-actions a { width: 100%; }
+    main .portfolio-code { font-size: .75rem; padding: .25rem .35rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .btn-evidence, .portfolio-home .evidence-item, main .portfolio-link { transition: none; }
+}
