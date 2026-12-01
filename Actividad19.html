@@ -1,11 +1,574 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Actividad19</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Adquisición forense de evidencia digital en Windows: 20 procedimientos, resultados, análisis y capturas originales.">
+  <title>Actividad 19 | Adquisición forense en Windows</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Únicamente garantiza capturas completas sin interferir con el diseño del style.css. */
+    .report-main { width: min(1100px, 94%); margin-inline: auto; }
+    .evidence-figure { margin: 1rem 0 1.6rem; }
+    .evidence-figure a.image-original { display: block; width: 100%; }
+    .evidence-figure img { display:block; width:100%; max-width:100%; height:auto !important; max-height:none !important; object-fit:contain !important; object-position:center; border-radius:8px; }
+    .evidence-figure figcaption { margin-top:.5rem; font-size:.92rem; opacity:.85; }
+    .image-placeholder { padding:2rem; border:1px dashed currentColor; text-align:center; }
+    .image-placeholder[hidden] { display:none !important; }
+    .command-list { display:grid; gap:.5rem; margin:.7rem 0 1.15rem; }
+    .command-list code { display:block; padding:.8rem 1rem; white-space:pre-wrap; overflow-wrap:anywhere; overflow-x:auto; font-size:.9rem; border:1px solid #b0bec533; border-radius:8px; background:#2632380b; }
+    .report-navigation ul { display:flex; flex-wrap:wrap; justify-content:center; list-style:none; gap:.7rem; padding:0; }
+    .report-navigation a { display:inline-block; padding:.48rem .7rem; }
+    .lab-meta { display:flex; flex-wrap:wrap; gap:1rem; }
+    .lab-meta span { display:inline-block; }
+    .step-list { display:grid; gap:1.5rem; }
+    .step-list .evidence-item { padding:1rem 0; border-bottom:1px solid #90a4ae33; }
+    .step-list .evidence-item:last-child { border-bottom:0; }
+    .pdf-viewer { display:block; width:100%; min-height:600px; border:1px solid #90a4ae55; border-radius:8px; background:transparent; }
+    .buttons-row { display:flex; flex-wrap:wrap; gap:.85rem; margin:1rem 0; }
+    .btn-evidence { display:inline-flex; align-items:center; justify-content:center; }
+    @media(max-width:650px) { .pdf-viewer { min-height:410px; } .command-list code { font-size:.82rem; } }
+  
+    .evidence-figure img { width:100% !important; height:auto !important; max-height:none !important; object-fit:contain !important; aspect-ratio:auto !important; }
+    .report-main .evidence-figure { overflow:visible !important; }
+    .report-main .buttons-row, .final-navigation .buttons-row { flex-wrap:wrap; }
+    .pending-answer { font-style:italic; opacity:.85; }
+    .return-top { margin-top:1rem; }
+    .report-main p { overflow-wrap:anywhere; }
+</style>
 </head>
 <body>
-    
+  <header class="site-header" id="inicio">
+    <div class="header-content">
+      <p class="eyebrow">Portafolio · Informática forense · UPSLP</p>
+      <span class="lab-badge">Actividad 19</span>
+      <h1 class="header-title">Los primeros minutos cuentan: adquisición forense en escenas del crimen digital</h1>
+      <p>Parte I. Adquisición de evidencia en Windows</p>
+      <div class="lab-meta">
+        <span><strong>Equipo:</strong> DESKTOP-E9S1UE6</span>
+        <span><strong>Sistema:</strong> Windows 10 Pro</span>
+        <span><strong>Fecha:</strong> 16/11/2026</span>
+        <span><strong>Procedimientos:</strong> 20</span>
+      </div>
+    </div>
+    <div class="return-top buttons-row"><a class="btn-evidence" href="index.html">← Regresar al portafolio principal</a></div>
+    <nav class="report-navigation" aria-label="Navegación del reporte">
+      <ul>
+        <li><a href="#resumen">Resumen</a></li>
+        <li><a href="#grupo-1">Procedimientos 1–5</a></li>
+        <li><a href="#grupo-2">Procedimientos 6–10</a></li>
+        <li><a href="#grupo-3">Procedimientos 11–15</a></li>
+        <li><a href="#grupo-4">Procedimientos 16–20</a></li>
+        <li><a href="#conclusiones">Conclusiones</a></li>
+        <li><a href="#documento">Reporte PDF</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="report-main">
+    <section class="card parcial-section" id="resumen">
+      <h2>Resumen ejecutivo</h2>
+      <p>Se documentó una adquisición inicial en Windows en ejecución mediante CMD, PowerShell y NetUsers. Se recopilaron procesos, servicios, cuentas, red, conexiones, registros y archivos del sistema.</p>
+      <p><strong>Valoración preliminar:</strong> Se observaron servicios Apache y MySQL y conexiones TCP activas; su presencia no demuestra una intrusión. Las evidencias requieren correlación y análisis posterior.</p>
+      <p><strong>Entorno:</strong> DESKTOP-E9S1UE6 · Dell Latitude E7470 · Windows 10 Pro · 16/11/2026 · hora local UTC−06:00.</p>
+      <p><strong>Objetivo:</strong> recopilar información de un sistema Windows encendido mediante comandos de adquisición, documentando su salida y utilidad forense.</p>
+      <p><strong>Nota del documento original:</strong> el instructivo facilitado se titula «Actividad 14», aunque el archivo entregado y esta página se identifican como «Act19».</p>
+    </section>
+
+    <section class="card parcial-section" id="grupo-1">
+      <h2>Procedimientos 1–5: Identificación del sistema y usuarios</h2>
+      <div class="step-list">
+
+        <article class="evidence-item" id="procedimiento-1">
+          <h3>1. Obtenga la fecha y hora del sistema.</h3>
+          <div class="descripcion-tecnica">
+            <h4>Comando(s) utilizado(s)</h4>
+            <div class="command-list" aria-label="Comandos del procedimiento 1">
+          <code>date /t</code>
+          <code>time /t</code>
+            </div>
+            <p><strong>Resultado:</strong> Se registró la fecha 16/11/2026 y la hora 12:31 a. m. del equipo.</p>
+            <p><strong>Análisis:</strong> Permite establecer una referencia temporal para correlacionar las demás evidencias.</p>
+          </div>
+
+          <figure class="evidence-figure">
+            <a class="image-original" href="19Imagen01.png" target="_blank" rel="noopener noreferrer" title="Abrir captura original completa">
+              <img src="19Imagen01.png" alt="Captura 1: Consulta de fecha y hora en CMD." loading="lazy" decoding="async" onerror="this.closest('a').hidden=true;this.closest('a').nextElementSibling.hidden=false;">
+            </a>
+            <div class="image-placeholder" hidden>AQUÍ VA LA IMAGEN: <strong>19Imagen01.png</strong></div>
+            <figcaption>Captura 1. Consulta de fecha y hora en CMD. <a href="19Imagen01.png" target="_blank" rel="noopener noreferrer">Abrir imagen completa</a></figcaption>
+          </figure>
+        </article>
+
+        <article class="evidence-item" id="procedimiento-2">
+          <h3>2. Obtenga un listado de los procesos en ejecución.</h3>
+          <div class="descripcion-tecnica">
+            <h4>Comando(s) utilizado(s)</h4>
+            <div class="command-list" aria-label="Comandos del procedimiento 2">
+          <code>tasklist</code>
+            </div>
+            <p><strong>Resultado:</strong> Se obtuvo un listado de procesos con nombre, PID, sesión y memoria; aparecen, entre otros, System, lsass.exe y svchost.exe.</p>
+            <p><strong>Análisis:</strong> Los PID ayudan a relacionar procesos con servicios y conexiones de red. El listado no permite atribuir actividad maliciosa por sí solo.</p>
+          </div>
+
+          <figure class="evidence-figure">
+            <a class="image-original" href="19Imagen02.png" target="_blank" rel="noopener noreferrer" title="Abrir captura original completa">
+              <img src="19Imagen02.png" alt="Captura 2: Procesos observados mediante tasklist." loading="lazy" decoding="async" onerror="this.closest('a').hidden=true;this.closest('a').nextElementSibling.hidden=false;">
+            </a>
+            <div class="image-placeholder" hidden>AQUÍ VA LA IMAGEN: <strong>19Imagen02.png</strong></div>
+            <figcaption>Captura 2. Procesos observados mediante tasklist. <a href="19Imagen02.png" target="_blank" rel="noopener noreferrer">Abrir imagen completa</a></figcaption>
+          </figure>
+        </article>
+
+        <article class="evidence-item" id="procedimiento-3">
+          <h3>3. Obtenga los servicios del dispositivo de análisis desde el símbolo del sistema y después desde Powershell, ¿Qué diferencias aprecia? ¿Cuál es su análisis respecto al resultado?</h3>
+          <div class="descripcion-tecnica">
+            <h4>Comando(s) utilizado(s)</h4>
+            <div class="command-list" aria-label="Comandos del procedimiento 3">
+          <code>sc query state= all</code>
+          <code>Get-Service</code>
+            </div>
+            <p><strong>Resultado:</strong> Ambas consultas muestran servicios activos y detenidos. Apache2.4 figura en ejecución y Apache2.2 detenido.</p>
+            <p><strong>Análisis:</strong> CMD incluye tipo, estado y códigos internos; PowerShell presenta una tabla con estado, nombre y nombre visible. Los resultados se complementan.</p>
+          </div>
+
+          <figure class="evidence-figure">
+            <a class="image-original" href="19Imagen03.png" target="_blank" rel="noopener noreferrer" title="Abrir captura original completa">
+              <img src="19Imagen03.png" alt="Captura 3.1: Servicios de Windows consultados desde CMD." loading="lazy" decoding="async" onerror="this.closest('a').hidden=true;this.closest('a').nextElementSibling.hidden=false;">
+            </a>
+            <div class="image-placeholder" hidden>AQUÍ VA LA IMAGEN: <strong>19Imagen03.png</strong></div>
+            <figcaption>Captura 3.1. Servicios de Windows consultados desde CMD. <a href="19Imagen03.png" target="_blank" rel="noopener noreferrer">Abrir imagen completa</a></figcaption>
+          </figure>
+
+          <figure class="evidence-figure">
+            <a class="image-original" href="19Imagen04.png" target="_blank" rel="noopener noreferrer" title="Abrir captura original completa">
+              <img src="19Imagen04.png" alt="Captura 3.2: Servicios de Windows consultados desde PowerShell." loading="lazy" decoding="async" onerror="this.closest('a').hidden=true;this.closest('a').nextElementSibling.hidden=false;">
+            </a>
+            <div class="image-placeholder" hidden>AQUÍ VA LA IMAGEN: <strong>19Imagen04.png</strong></div>
+            <figcaption>Captura 3.2. Servicios de Windows consultados desde PowerShell. <a href="19Imagen04.png" target="_blank" rel="noopener noreferrer">Abrir imagen completa</a></figcaption>
+          </figure>
+        </article>
+
+        <article class="evidence-item" id="procedimiento-4">
+          <h3>4. Obtenga un listado de los usuarios que se encuentran actualmente logueados en el sistema comprometido.</h3>
+          <div class="descripcion-tecnica">
+            <h4>Comando(s) utilizado(s)</h4>
+            <div class="command-list" aria-label="Comandos del procedimiento 4">
+          <code>NetUsers.exe</code>
+            </div>
+            <p><strong>Resultado:</strong> La herramienta terminó correctamente, pero no mostró cuentas en la sección de usuarios conectados localmente.</p>
+            <p><strong>Análisis:</strong> La salida vacía es una limitación de esta consulta; no demuestra que no existiera ninguna sesión activa.</p>
+          </div>
+
+          <figure class="evidence-figure">
+            <a class="image-original" href="19Imagen05.png" target="_blank" rel="noopener noreferrer" title="Abrir captura original completa">
+              <img src="19Imagen05.png" alt="Captura 4: Consulta de usuarios conectados con NetUsers." loading="lazy" decoding="async" onerror="this.closest('a').hidden=true;this.closest('a').nextElementSibling.hidden=false;">
+            </a>
+            <div class="image-placeholder" hidden>AQUÍ VA LA IMAGEN: <strong>19Imagen05.png</strong></div>
+            <figcaption>Captura 4. Consulta de usuarios conectados con NetUsers. <a href="19Imagen05.png" target="_blank" rel="noopener noreferrer">Abrir imagen completa</a></figcaption>
+          </figure>
+        </article>
+
+        <article class="evidence-item" id="procedimiento-5">
+          <h3>5. Obtenga un listado de los usuarios que alguna vez se loguearon en el sistema comprometido.</h3>
+          <div class="descripcion-tecnica">
+            <h4>Comando(s) utilizado(s)</h4>
+            <div class="command-list" aria-label="Comandos del procedimiento 5">
+          <code>NetUsers.exe /history</code>
+          <code>NetUsers.exe /history /local</code>
+            </div>
+            <p><strong>Resultado:</strong> La consulta general apareció vacía; con /local se identificó una cuenta local y un último inicio de sesión registrado el 12/11/2026 a las 15:12.</p>
+            <p><strong>Análisis:</strong> La opción /local permitió recuperar un antecedente de acceso; no constituye un historial completo de sesiones.</p>
+          </div>
+
+          <figure class="evidence-figure">
+            <a class="image-original" href="19Imagen06.png" target="_blank" rel="noopener noreferrer" title="Abrir captura original completa">
+              <img src="19Imagen06.png" alt="Captura 5.1: Historial sin resultados en la consulta general." loading="lazy" decoding="async" onerror="this.closest('a').hidden=true;this.closest('a').nextElementSibling.hidden=false;">
+            </a>
+            <div class="image-placeholder" hidden>AQUÍ VA LA IMAGEN: <strong>19Imagen06.png</strong></div>
+            <figcaption>Captura 5.1. Historial sin resultados en la consulta general. <a href="19Imagen06.png" target="_blank" rel="noopener noreferrer">Abrir imagen completa</a></figcaption>
+          </figure>
+
+          <figure class="evidence-figure">
+            <a class="image-original" href="19Imagen07.png" target="_blank" rel="noopener noreferrer" title="Abrir captura original completa">
+              <img src="19Imagen07.png" alt="Captura 5.2: Historial de cuentas locales recuperado con /local." loading="lazy" decoding="async" onerror="this.closest('a').hidden=true;this.closest('a').nextElementSibling.hidden=false;">
+            </a>
+            <div class="image-placeholder" hidden>AQUÍ VA LA IMAGEN: <strong>19Imagen07.png</strong></div>
+            <figcaption>Captura 5.2. Historial de cuentas locales recuperado con /local. <a href="19Imagen07.png" target="_blank" rel="noopener noreferrer">Abrir imagen completa</a></figcaption>
+          </figure>
+        </article>
+      </div>
+      <p class="final-navigation"><a href="#inicio">Volver al inicio ↑</a></p>
+    </section>
+    <section class="card parcial-section" id="grupo-2">
+      <h2>Procedimientos 6–10: Configuración de red y conexiones</h2>
+      <div class="step-list">
+
+        <article class="evidence-item" id="procedimiento-6">
+          <h3>6. Obtenga la información de la red del sistema comprometido.</h3>
+          <div class="descripcion-tecnica">
+            <h4>Comando(s) utilizado(s)</h4>
+            <div class="command-list" aria-label="Comandos del procedimiento 6">
+          <code>ipconfig /all</code>
+            </div>
+            <p><strong>Resultado:</strong> Se identificó el nombre DESKTOP-E9S1UE6 y un adaptador virtual de VirtualBox con IPv4 192.168.56.1/24; el adaptador Ethernet físico aparece desconectado.</p>
+            <p><strong>Análisis:</strong> La configuración ayuda a identificar las interfaces disponibles y separar tráfico de laboratorio del tráfico de la red principal.</p>
+          </div>
+
+          <figure class="evidence-figure">
+            <a class="image-original" href="19Imagen08.png" target="_blank" rel="noopener noreferrer" title="Abrir captura original completa">
+              <img src="19Imagen08.png" alt="Captura 6: Configuración IP de Windows y adaptadores visibles." loading="lazy" decoding="async" onerror="this.closest('a').hidden=true;this.closest('a').nextElementSibling.hidden=false;">
+            </a>
+            <div class="image-placeholder" hidden>AQUÍ VA LA IMAGEN: <strong>19Imagen08.png</strong></div>
+            <figcaption>Captura 6. Configuración IP de Windows y adaptadores visibles. <a href="19Imagen08.png" target="_blank" rel="noopener noreferrer">Abrir imagen completa</a></figcaption>
+          </figure>
+        </article>
+
+        <article class="evidence-item" id="procedimiento-7">
+          <h3>7. Identifique los nombres asignados por NetBIOS en el sistema comprometido.</h3>
+          <div class="descripcion-tecnica">
+            <h4>Comando(s) utilizado(s)</h4>
+            <div class="command-list" aria-label="Comandos del procedimiento 7">
+          <code>nbtstat -n</code>
+            </div>
+            <p><strong>Resultado:</strong> Aparecieron los nombres DESKTOP-E9S1UE6 (tipos &lt;00&gt; y &lt;20&gt;) y WORKGROUP &lt;00&gt;, registrados en interfaces con IPv4 192.168.56.1 y 192.168.1.104.</p>
+            <p><strong>Análisis:</strong> Estos nombres permiten identificar el equipo y su grupo de trabajo en la red local.</p>
+          </div>
+
+          <figure class="evidence-figure">
+            <a class="image-original" href="19Imagen09.png" target="_blank" rel="noopener noreferrer" title="Abrir captura original completa">
+              <img src="19Imagen09.png" alt="Captura 7: Consulta corregida de la tabla local NetBIOS." loading="lazy" decoding="async" onerror="this.closest('a').hidden=true;this.closest('a').nextElementSibling.hidden=false;">
+            </a>
+            <div class="image-placeholder" hidden>AQUÍ VA LA IMAGEN: <strong>19Imagen09.png</strong></div>
+            <figcaption>Captura 7. Consulta corregida de la tabla local NetBIOS. <a href="19Imagen09.png" target="_blank" rel="noopener noreferrer">Abrir imagen completa</a></figcaption>
+          </figure>
+        </article>
+
+        <article class="evidence-item" id="procedimiento-8">
+          <h3>8. Obtenga las conexiones establecidas en el sistema vulnerado.</h3>
+          <div class="descripcion-tecnica">
+            <h4>Comando(s) utilizado(s)</h4>
+            <div class="command-list" aria-label="Comandos del procedimiento 8">
+          <code>netstat -ano</code>
+          <code>findstr ESTABLISHED</code>
+            </div>
+            <p><strong>Resultado:</strong> Se detectaron conexiones TCP locales y remotas, incluidas conexiones en el puerto 443 y sesiones mediante IPv6, con sus PID.</p>
+            <p><strong>Análisis:</strong> Las direcciones remotas y los PID permiten seleccionar comunicaciones para una revisión posterior; el estado ESTABLISHED no implica compromiso.</p>
+          </div>
+
+          <figure class="evidence-figure">
+            <a class="image-original" href="19Imagen10.png" target="_blank" rel="noopener noreferrer" title="Abrir captura original completa">
+              <img src="19Imagen10.png" alt="Captura 8: Conexiones TCP ESTABLISHED identificadas." loading="lazy" decoding="async" onerror="this.closest('a').hidden=true;this.closest('a').nextElementSibling.hidden=false;">
+            </a>
+            <div class="image-placeholder" hidden>AQUÍ VA LA IMAGEN: <strong>19Imagen10.png</strong></div>
+            <figcaption>Captura 8. Conexiones TCP ESTABLISHED identificadas. <a href="19Imagen10.png" target="_blank" rel="noopener noreferrer">Abrir imagen completa</a></figcaption>
+          </figure>
+        </article>
+
+        <article class="evidence-item" id="procedimiento-9">
+          <h3>9. Obtenga la relación de las aplicaciones abiertas con el puerto de comunicación establecido en el sistema comprometido.</h3>
+          <div class="descripcion-tecnica">
+            <h4>Comando(s) utilizado(s)</h4>
+            <div class="command-list" aria-label="Comandos del procedimiento 9">
+          <code>netstat -abno</code>
+            </div>
+            <p><strong>Resultado:</strong> Se observó httpd.exe escuchando en los puertos 80 y 443 (PID 4556), y mysqld.exe en el puerto 3306 (PID 4964).</p>
+            <p><strong>Análisis:</strong> Se identificaron servicios web y de base de datos; conviene verificar su autorización y el alcance de acceso a dichos puertos.</p>
+          </div>
+
+          <figure class="evidence-figure">
+            <a class="image-original" href="19Imagen11.png" target="_blank" rel="noopener noreferrer" title="Abrir captura original completa">
+              <img src="19Imagen11.png" alt="Captura 9: Aplicaciones relacionadas con puertos y PID." loading="lazy" decoding="async" onerror="this.closest('a').hidden=true;this.closest('a').nextElementSibling.hidden=false;">
+            </a>
+            <div class="image-placeholder" hidden>AQUÍ VA LA IMAGEN: <strong>19Imagen11.png</strong></div>
+            <figcaption>Captura 9. Aplicaciones relacionadas con puertos y PID. <a href="19Imagen11.png" target="_blank" rel="noopener noreferrer">Abrir imagen completa</a></figcaption>
+          </figure>
+        </article>
+
+        <article class="evidence-item" id="procedimiento-10">
+          <h3>10. Identifique los dominios a los que se ha accedido desde el ordenador en investigación.</h3>
+          <div class="descripcion-tecnica">
+            <h4>Comando(s) utilizado(s)</h4>
+            <div class="command-list" aria-label="Comandos del procedimiento 10">
+          <code>ipconfig /displaydns</code>
+            </div>
+            <p><strong>Resultado:</strong> La caché contiene, entre otros, desktop-e9s1ue6.mshome.net y release-assets.githubusercontent.com, junto con direcciones resueltas.</p>
+            <p><strong>Análisis:</strong> Las entradas muestran consultas DNS recientes o almacenadas; no son una prueba concluyente del historial de navegación.</p>
+          </div>
+
+          <figure class="evidence-figure">
+            <a class="image-original" href="19Imagen12.png" target="_blank" rel="noopener noreferrer" title="Abrir captura original completa">
+              <img src="19Imagen12.png" alt="Captura 10: Resoluciones DNS registradas en la caché." loading="lazy" decoding="async" onerror="this.closest('a').hidden=true;this.closest('a').nextElementSibling.hidden=false;">
+            </a>
+            <div class="image-placeholder" hidden>AQUÍ VA LA IMAGEN: <strong>19Imagen12.png</strong></div>
+            <figcaption>Captura 10. Resoluciones DNS registradas en la caché. <a href="19Imagen12.png" target="_blank" rel="noopener noreferrer">Abrir imagen completa</a></figcaption>
+          </figure>
+        </article>
+      </div>
+      <p class="final-navigation"><a href="#inicio">Volver al inicio ↑</a></p>
+    </section>
+    <section class="card parcial-section" id="grupo-3">
+      <h2>Procedimientos 11–15: Evidencia de red y actividad</h2>
+      <div class="step-list">
+
+        <article class="evidence-item" id="procedimiento-11">
+          <h3>11. Obtenga la información almacenada de comunicación entre la dirección física y la dirección lógica del equipo con los que se haya comunicado recientemente el dispositivo en investigación.</h3>
+          <div class="descripcion-tecnica">
+            <h4>Comando(s) utilizado(s)</h4>
+            <div class="command-list" aria-label="Comandos del procedimiento 11">
+          <code>arp -a</code>
+            </div>
+            <p><strong>Resultado:</strong> En la interfaz 192.168.1.104 se registró una correspondencia dinámica entre 192.168.1.254 y la MAC 6c-eb-b6-7e-63-c1, además de entradas estáticas.</p>
+            <p><strong>Análisis:</strong> La tabla ARP ayuda a reconocer dispositivos de la red local y posibles cambios que ameriten comparación.</p>
+          </div>
+
+          <figure class="evidence-figure">
+            <a class="image-original" href="19Imagen13.png" target="_blank" rel="noopener noreferrer" title="Abrir captura original completa">
+              <img src="19Imagen13.png" alt="Captura 11: Tabla ARP: direcciones IP, MAC y tipo." loading="lazy" decoding="async" onerror="this.closest('a').hidden=true;this.closest('a').nextElementSibling.hidden=false;">
+            </a>
+            <div class="image-placeholder" hidden>AQUÍ VA LA IMAGEN: <strong>19Imagen13.png</strong></div>
+            <figcaption>Captura 11. Tabla ARP: direcciones IP, MAC y tipo. <a href="19Imagen13.png" target="_blank" rel="noopener noreferrer">Abrir imagen completa</a></figcaption>
+          </figure>
+        </article>
+
+        <article class="evidence-item" id="procedimiento-12">
+          <h3>12. Obtenga un listado de redes WiFi a las que se ha conectado el equipo comprometido.</h3>
+          <div class="descripcion-tecnica">
+            <h4>Comando(s) utilizado(s)</h4>
+            <div class="command-list" aria-label="Comandos del procedimiento 12">
+          <code>netsh wlan show profiles</code>
+            </div>
+            <p><strong>Resultado:</strong> Se mostraron perfiles Wi-Fi guardados, incluidos Redmi Note 14, VISITAS_GV y CNT_UPSLP, entre otros.</p>
+            <p><strong>Análisis:</strong> Los SSID son evidencia de redes conocidas por Windows, pero no determinan cuándo se utilizó cada una.</p>
+          </div>
+
+          <figure class="evidence-figure">
+            <a class="image-original" href="19Imagen14.png" target="_blank" rel="noopener noreferrer" title="Abrir captura original completa">
+              <img src="19Imagen14.png" alt="Captura 12: Perfiles de redes inalámbricas guardados." loading="lazy" decoding="async" onerror="this.closest('a').hidden=true;this.closest('a').nextElementSibling.hidden=false;">
+            </a>
+            <div class="image-placeholder" hidden>AQUÍ VA LA IMAGEN: <strong>19Imagen14.png</strong></div>
+            <figcaption>Captura 12. Perfiles de redes inalámbricas guardados. <a href="19Imagen14.png" target="_blank" rel="noopener noreferrer">Abrir imagen completa</a></figcaption>
+          </figure>
+        </article>
+
+        <article class="evidence-item" id="procedimiento-13">
+          <h3>13. Recabe el histórico del intérprete de comandos que se han ejecutado en el sistema de análisis.</h3>
+          <div class="descripcion-tecnica">
+            <h4>Comando(s) utilizado(s)</h4>
+            <div class="command-list" aria-label="Comandos del procedimiento 13">
+          <code>doskey /history</code>
+          <code>Get-History</code>
+          <code>Get-Content (Get-PSReadLineOption).HistorySavePath -Tail 20</code>
+            </div>
+            <p><strong>Resultado:</strong> CMD conservaba los comandos recientes del ejercicio. PowerShell mostró Get-Service en la sesión y entradas previas de otras prácticas en el historial persistente.</p>
+            <p><strong>Análisis:</strong> Los historiales permiten reconstruir acciones del usuario cuando todavía existen; su contenido y periodo de retención son limitados.</p>
+          </div>
+
+          <figure class="evidence-figure">
+            <a class="image-original" href="19Imagen15.png" target="_blank" rel="noopener noreferrer" title="Abrir captura original completa">
+              <img src="19Imagen15.png" alt="Captura 13.1: Historial de comandos de la sesión de CMD." loading="lazy" decoding="async" onerror="this.closest('a').hidden=true;this.closest('a').nextElementSibling.hidden=false;">
+            </a>
+            <div class="image-placeholder" hidden>AQUÍ VA LA IMAGEN: <strong>19Imagen15.png</strong></div>
+            <figcaption>Captura 13.1. Historial de comandos de la sesión de CMD. <a href="19Imagen15.png" target="_blank" rel="noopener noreferrer">Abrir imagen completa</a></figcaption>
+          </figure>
+
+          <figure class="evidence-figure">
+            <a class="image-original" href="19Imagen16.png" target="_blank" rel="noopener noreferrer" title="Abrir captura original completa">
+              <img src="19Imagen16.png" alt="Captura 13.2: Historial de PowerShell y archivo de PSReadLine." loading="lazy" decoding="async" onerror="this.closest('a').hidden=true;this.closest('a').nextElementSibling.hidden=false;">
+            </a>
+            <div class="image-placeholder" hidden>AQUÍ VA LA IMAGEN: <strong>19Imagen16.png</strong></div>
+            <figcaption>Captura 13.2. Historial de PowerShell y archivo de PSReadLine. <a href="19Imagen16.png" target="_blank" rel="noopener noreferrer">Abrir imagen completa</a></figcaption>
+          </figure>
+        </article>
+
+        <article class="evidence-item" id="procedimiento-14">
+          <h3>14. Visualice las unidades mapeadas en el sistema de investigación.</h3>
+          <div class="descripcion-tecnica">
+            <h4>Comando(s) utilizado(s)</h4>
+            <div class="command-list" aria-label="Comandos del procedimiento 14">
+          <code>net use</code>
+            </div>
+            <p><strong>Resultado:</strong> El comando indicó «No hay entradas en la lista»; no se encontraron unidades de red mapeadas en la sesión consultada.</p>
+            <p><strong>Análisis:</strong> La ausencia de unidades mapeadas no excluye el uso de recursos remotos por otros medios o sesiones.</p>
+          </div>
+
+          <figure class="evidence-figure">
+            <a class="image-original" href="19Imagen17.png" target="_blank" rel="noopener noreferrer" title="Abrir captura original completa">
+              <img src="19Imagen17.png" alt="Captura 14: Resultado de unidades de red mapeadas." loading="lazy" decoding="async" onerror="this.closest('a').hidden=true;this.closest('a').nextElementSibling.hidden=false;">
+            </a>
+            <div class="image-placeholder" hidden>AQUÍ VA LA IMAGEN: <strong>19Imagen17.png</strong></div>
+            <figcaption>Captura 14. Resultado de unidades de red mapeadas. <a href="19Imagen17.png" target="_blank" rel="noopener noreferrer">Abrir imagen completa</a></figcaption>
+          </figure>
+        </article>
+
+        <article class="evidence-item" id="procedimiento-15">
+          <h3>15. Obtenga los recursos compartidos del sistema en análisis.</h3>
+          <div class="descripcion-tecnica">
+            <h4>Comando(s) utilizado(s)</h4>
+            <div class="command-list" aria-label="Comandos del procedimiento 15">
+          <code>net share</code>
+            </div>
+            <p><strong>Resultado:</strong> Se encontraron C$, IPC$ y ADMIN$, recursos administrativos habituales de Windows.</p>
+            <p><strong>Análisis:</strong> Son recursos predeterminados y, por sí solos, no representan una anomalía. Sus permisos deben revisarse si se investiga acceso remoto.</p>
+          </div>
+
+          <figure class="evidence-figure">
+            <a class="image-original" href="19Imagen18.png" target="_blank" rel="noopener noreferrer" title="Abrir captura original completa">
+              <img src="19Imagen18.png" alt="Captura 15: Recursos compartidos disponibles en el equipo." loading="lazy" decoding="async" onerror="this.closest('a').hidden=true;this.closest('a').nextElementSibling.hidden=false;">
+            </a>
+            <div class="image-placeholder" hidden>AQUÍ VA LA IMAGEN: <strong>19Imagen18.png</strong></div>
+            <figcaption>Captura 15. Recursos compartidos disponibles en el equipo. <a href="19Imagen18.png" target="_blank" rel="noopener noreferrer">Abrir imagen completa</a></figcaption>
+          </figure>
+        </article>
+      </div>
+      <p class="final-navigation"><a href="#inicio">Volver al inicio ↑</a></p>
+    </section>
+    <section class="card parcial-section" id="grupo-4">
+      <h2>Procedimientos 16–20: Sistema, registros y archivos</h2>
+      <div class="step-list">
+
+        <article class="evidence-item" id="procedimiento-16">
+          <h3>16. Obtenga la información relacionada del equipo comprometido.</h3>
+          <div class="descripcion-tecnica">
+            <h4>Comando(s) utilizado(s)</h4>
+            <div class="command-list" aria-label="Comandos del procedimiento 16">
+          <code>systeminfo</code>
+            </div>
+            <p><strong>Resultado:</strong> El equipo analizado es una Dell Latitude E7470 con Windows 10 Pro de 64 bits y 8,084 MB de memoria física reportada.</p>
+            <p><strong>Análisis:</strong> Esta información contextualiza la evidencia según plataforma, configuración y versión del sistema operativo.</p>
+          </div>
+
+          <figure class="evidence-figure">
+            <a class="image-original" href="19Imagen19.png" target="_blank" rel="noopener noreferrer" title="Abrir captura original completa">
+              <img src="19Imagen19.png" alt="Captura 16: Identificación del equipo y características del sistema." loading="lazy" decoding="async" onerror="this.closest('a').hidden=true;this.closest('a').nextElementSibling.hidden=false;">
+            </a>
+            <div class="image-placeholder" hidden>AQUÍ VA LA IMAGEN: <strong>19Imagen19.png</strong></div>
+            <figcaption>Captura 16. Identificación del equipo y características del sistema. <a href="19Imagen19.png" target="_blank" rel="noopener noreferrer">Abrir imagen completa</a></figcaption>
+          </figure>
+        </article>
+
+        <article class="evidence-item" id="procedimiento-17">
+          <h3>17. Recupere las tareas programadas en el sistema operativo de análisis.</h3>
+          <div class="descripcion-tecnica">
+            <h4>Comando(s) utilizado(s)</h4>
+            <div class="command-list" aria-label="Comandos del procedimiento 17">
+          <code>schtasks /query /fo LIST /v</code>
+            </div>
+            <p><strong>Resultado:</strong> Se recuperó información detallada de tareas programadas. En la captura aparecen tareas de Microsoft que figuran deshabilitadas.</p>
+            <p><strong>Análisis:</strong> Las tareas pueden usarse para persistencia, pero las mostradas no permiten afirmar actividad maliciosa.</p>
+          </div>
+
+          <figure class="evidence-figure">
+            <a class="image-original" href="19Imagen20.png" target="_blank" rel="noopener noreferrer" title="Abrir captura original completa">
+              <img src="19Imagen20.png" alt="Captura 17: Listado de tareas programadas y sus estados." loading="lazy" decoding="async" onerror="this.closest('a').hidden=true;this.closest('a').nextElementSibling.hidden=false;">
+            </a>
+            <div class="image-placeholder" hidden>AQUÍ VA LA IMAGEN: <strong>19Imagen20.png</strong></div>
+            <figcaption>Captura 17. Listado de tareas programadas y sus estados. <a href="19Imagen20.png" target="_blank" rel="noopener noreferrer">Abrir imagen completa</a></figcaption>
+          </figure>
+        </article>
+
+        <article class="evidence-item" id="procedimiento-18">
+          <h3>18. Exporte los logs de los registros del sistema para su posterior análisis en la ubicación de Escritorio del usuario en investigación.</h3>
+          <div class="descripcion-tecnica">
+            <h4>Comando(s) utilizado(s)</h4>
+            <div class="command-list" aria-label="Comandos del procedimiento 18">
+          <code>wevtutil epl System ...</code>
+          <code>wevtutil epl Application ...</code>
+          <code>wevtutil epl Security ...</code>
+            </div>
+            <p><strong>Resultado:</strong> Se generaron en el Escritorio los archivos System.evtx, Application.evtx y Security.evtx, y se comprobó su existencia.</p>
+            <p><strong>Análisis:</strong> Los registros contienen eventos para un análisis posterior. La captura demuestra la exportación, no su revisión interna.</p>
+          </div>
+
+          <figure class="evidence-figure">
+            <a class="image-original" href="19Imagen21.png" target="_blank" rel="noopener noreferrer" title="Abrir captura original completa">
+              <img src="19Imagen21.png" alt="Captura 18: Exportación y verificación de archivos EVTX." loading="lazy" decoding="async" onerror="this.closest('a').hidden=true;this.closest('a').nextElementSibling.hidden=false;">
+            </a>
+            <div class="image-placeholder" hidden>AQUÍ VA LA IMAGEN: <strong>19Imagen21.png</strong></div>
+            <figcaption>Captura 18. Exportación y verificación de archivos EVTX. <a href="19Imagen21.png" target="_blank" rel="noopener noreferrer">Abrir imagen completa</a></figcaption>
+          </figure>
+        </article>
+
+        <article class="evidence-item" id="procedimiento-19">
+          <h3>19. Obtenga el fichero Host del sistema comprometido para su posterior análisis.</h3>
+          <div class="descripcion-tecnica">
+            <h4>Comando(s) utilizado(s)</h4>
+            <div class="command-list" aria-label="Comandos del procedimiento 19">
+          <code>Get-Content &quot;$env:SystemRoot\System32\drivers\etc\hosts&quot;</code>
+          <code>Copy-Item ...</code>
+            </div>
+            <p><strong>Resultado:</strong> Se mostró el archivo hosts y se verificó la copia hosts_evidencia.txt en el Escritorio. El contenido visible incluye comentarios y ejemplos predeterminados.</p>
+            <p><strong>Análisis:</strong> No se observan redirecciones activas anómalas en la sección mostrada. El primer error de escritura del comando se corrigió.</p>
+          </div>
+
+          <figure class="evidence-figure">
+            <a class="image-original" href="19Imagen22.png" target="_blank" rel="noopener noreferrer" title="Abrir captura original completa">
+              <img src="19Imagen22.png" alt="Captura 19: Consulta del archivo hosts y copia de evidencia." loading="lazy" decoding="async" onerror="this.closest('a').hidden=true;this.closest('a').nextElementSibling.hidden=false;">
+            </a>
+            <div class="image-placeholder" hidden>AQUÍ VA LA IMAGEN: <strong>19Imagen22.png</strong></div>
+            <figcaption>Captura 19. Consulta del archivo hosts y copia de evidencia. <a href="19Imagen22.png" target="_blank" rel="noopener noreferrer">Abrir imagen completa</a></figcaption>
+          </figure>
+        </article>
+
+        <article class="evidence-item" id="procedimiento-20">
+          <h3>20. Obtenga el listado con base a la fecha de creación del árbol de directorios y ficheros del sistema operativo comprometido.</h3>
+          <div class="descripcion-tecnica">
+            <h4>Comando(s) utilizado(s)</h4>
+            <div class="command-list" aria-label="Comandos del procedimiento 20">
+          <code>Get-ChildItem &quot;$env:windir&quot; -Force</code>
+          <code>Sort-Object CreationTime ...</code>
+          <code>Get-ChildItem -Recurse ...</code>
+          <code>Out-File</code>
+            </div>
+            <p><strong>Resultado:</strong> Se ordenaron elementos del directorio de Windows por fecha de creación y se generó ArbolWindows.txt con el listado recursivo accesible.</p>
+            <p><strong>Análisis:</strong> Las fechas permiten orientar una línea de tiempo, aunque pueden reflejar marcas conservadas por instalaciones o archivos del sistema.</p>
+          </div>
+
+          <figure class="evidence-figure">
+            <a class="image-original" href="19Imagen23.png" target="_blank" rel="noopener noreferrer" title="Abrir captura original completa">
+              <img src="19Imagen23.png" alt="Captura 20.1: Listado inicial de directorios y archivos ordenados." loading="lazy" decoding="async" onerror="this.closest('a').hidden=true;this.closest('a').nextElementSibling.hidden=false;">
+            </a>
+            <div class="image-placeholder" hidden>AQUÍ VA LA IMAGEN: <strong>19Imagen23.png</strong></div>
+            <figcaption>Captura 20.1. Listado inicial de directorios y archivos ordenados. <a href="19Imagen23.png" target="_blank" rel="noopener noreferrer">Abrir imagen completa</a></figcaption>
+          </figure>
+
+          <figure class="evidence-figure">
+            <a class="image-original" href="19Imagen24.png" target="_blank" rel="noopener noreferrer" title="Abrir captura original completa">
+              <img src="19Imagen24.png" alt="Captura 20.2: Exportación y comprobación del inventario recursivo." loading="lazy" decoding="async" onerror="this.closest('a').hidden=true;this.closest('a').nextElementSibling.hidden=false;">
+            </a>
+            <div class="image-placeholder" hidden>AQUÍ VA LA IMAGEN: <strong>19Imagen24.png</strong></div>
+            <figcaption>Captura 20.2. Exportación y comprobación del inventario recursivo. <a href="19Imagen24.png" target="_blank" rel="noopener noreferrer">Abrir imagen completa</a></figcaption>
+          </figure>
+        </article>
+      </div>
+      <p class="final-navigation"><a href="#inicio">Volver al inicio ↑</a></p>
+    </section>
+
+    <section class="card parcial-section" id="conclusiones">
+      <h2>Conclusiones y pasos siguientes</h2>
+      <p><strong>Hallazgos:</strong> Se observaron puertos de escucha 80/443 (httpd.exe) y 3306 (mysqld.exe), conexiones TCP establecidas y perfiles Wi-Fi almacenados. NetUsers recuperó una cuenta local con fecha del último inicio de sesión registrado.</p>
+      <p><strong>Alcance del análisis:</strong> No se encontró evidencia concluyente de actividad maliciosa en las capturas revisadas. La caché DNS y los historiales de comandos son parciales; los archivos EVTX se exportaron, pero no se analizaron internamente.</p>
+      <p><strong>Siguientes pasos:</strong> Examinar eventos de seguridad y sistema, identificar los procesos asociados a las conexiones remotas, comprobar que Apache/MySQL sean autorizados, calcular hashes SHA-256 y conservar las copias de evidencias sin cambios.</p>
+      <p><strong>Conclusión:</strong> La actividad permitió recopilar y documentar 20 grupos de datos útiles para una investigación forense. La comparación entre CMD y PowerShell muestra que ambas herramientas son complementarias y que sus resultados deben interpretarse en contexto.</p>
+    </section>
+
+    <section class="card parcial-section" id="documento">
+      <h2>Reporte completo de la actividad</h2>
+      <p>Documento con la información del procedimiento y las 24 capturas originales. Puedes visualizarlo o descargarlo en PDF.</p>
+      <div class="buttons-row">
+        <a class="btn-evidence" href="Reporte_actividad19.pdf" target="_blank" rel="noopener noreferrer">Ver reporte PDF completo</a>
+        <a class="btn-evidence" href="Reporte_actividad19.pdf" download>Descargar reporte PDF</a>
+      </div>
+      <iframe class="pdf-viewer" src="Reporte_actividad19.pdf" title="Vista previa del reporte PDF de la actividad 19" loading="lazy"></iframe>
+    </section>
+  </main>
+
+  <footer class="final-navigation">
+    <p>Portafolio de actividades · Informática forense</p>
+    <div class="buttons-row">
+      <a class="btn-evidence" href="index.html">Regresar al portafolio</a>
+      <a class="btn-evidence" href="#inicio">Volver arriba ↑</a>
+    </div>
+  </footer>
 </body>
 </html>

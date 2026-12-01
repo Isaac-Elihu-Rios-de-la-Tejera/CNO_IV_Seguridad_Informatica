@@ -1,12 +1,495 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Actividad 18
-    </title>
-</head>
-<body>
-    
-</body>
+<html lang="es">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   Actividad 18 | Investigación forense
+  </title>
+  <link href="style.css" rel="stylesheet"/>
+  <style>
+   /* Únicamente garantiza capturas completas sin interferir con el diseño del style.css. */
+    .report-main { width: min(1100px, 94%); margin-inline: auto; }
+    .evidence-figure { margin: 1rem 0 1.6rem; }
+    .evidence-figure a.image-original { display: block; width: 100%; }
+    .evidence-figure img { display:block; width:100%; max-width:100%; height:auto !important; max-height:none !important; object-fit:contain !important; object-position:center; border-radius:8px; }
+    .evidence-figure figcaption { margin-top:.5rem; font-size:.92rem; opacity:.85; }
+    .image-placeholder { padding:2rem; border:1px dashed currentColor; text-align:center; }
+    .image-placeholder[hidden] { display:none !important; }
+    .command-list { display:grid; gap:.5rem; margin:.7rem 0 1.15rem; }
+    .command-list code { display:block; padding:.8rem 1rem; white-space:pre-wrap; overflow-wrap:anywhere; overflow-x:auto; font-size:.9rem; border:1px solid #b0bec533; border-radius:8px; background:#2632380b; }
+    .report-navigation ul { display:flex; flex-wrap:wrap; justify-content:center; list-style:none; gap:.7rem; padding:0; }
+    .report-navigation a { display:inline-block; padding:.48rem .7rem; }
+    .lab-meta { display:flex; flex-wrap:wrap; gap:1rem; }
+    .lab-meta span { display:inline-block; }
+    .step-list { display:grid; gap:1.5rem; }
+    .step-list .evidence-item { padding:1rem 0; border-bottom:1px solid #90a4ae33; }
+    .step-list .evidence-item:last-child { border-bottom:0; }
+    .pdf-viewer { display:block; width:100%; min-height:600px; border:1px solid #90a4ae55; border-radius:8px; background:transparent; }
+    .buttons-row { display:flex; flex-wrap:wrap; gap:.85rem; margin:1rem 0; }
+    .btn-evidence { display:inline-flex; align-items:center; justify-content:center; }
+    @media(max-width:650px) { .pdf-viewer { min-height:410px; } .command-list code { font-size:.82rem; } }
+  
+    .evidence-figure img { width:100% !important; height:auto !important; max-height:none !important; object-fit:contain !important; aspect-ratio:auto !important; }
+    .report-main .evidence-figure { overflow:visible !important; }
+    .report-main .buttons-row, .final-navigation .buttons-row { flex-wrap:wrap; }
+    .pending-answer { font-style:italic; opacity:.85; }
+    .return-top { margin-top:1rem; }
+    .report-main p { overflow-wrap:anywhere; }
+  </style>
+ </head>
+ <body>
+  <header class="site-header" id="inicio">
+   <div class="header-content">
+    <p class="eyebrow">
+     Portafolio · Informática forense · UPSLP
+    </p>
+    <span class="lab-badge">
+     Actividad 18
+    </span>
+    <h1 class="header-title">
+     La investigación forense: la huella digital de un cibercriminal
+    </h1>
+    <p>
+     Parte I. Análisis forense
+    </p>
+    <div class="lab-meta">
+     <span>
+      <strong>
+       Fecha:
+      </strong>
+      16/11/2026
+     </span>
+     <span>
+      <strong>
+       Caso:
+      </strong>
+      INV01UPSLP
+     </span>
+     <span>
+      <strong>
+       Herramienta:
+      </strong>
+      Autopsy 4.23.1
+     </span>
+    </div>
+   </div>
+   <div class="return-top buttons-row">
+    <a class="btn-evidence" href="index.html">
+     ← Regresar al portafolio principal
+    </a>
+   </div>
+   <nav aria-label="Navegación del reporte" class="report-navigation">
+    <ul>
+     <li>
+      <a href="#resumen">
+       Resumen
+      </a>
+     </li>
+     <li>
+      <a href="#configuracion">
+       Configuración
+      </a>
+     </li>
+     <li>
+      <a href="#origen">
+       Origen de datos
+      </a>
+     </li>
+     <li>
+      <a href="#importacion">
+       Importación
+      </a>
+     </li>
+     <li>
+      <a href="#hallazgos">
+       Preguntas
+      </a>
+     </li>
+     <li>
+      <a href="#conclusiones">
+       Conclusión
+      </a>
+     </li>
+     <li>
+      <a href="#documento">
+       Reporte PDF
+      </a>
+     </li>
+    </ul>
+   </nav>
+  </header>
+  <main class="report-main">
+   <section class="card parcial-section" id="resumen">
+    <h2>
+     Parte I. Análisis forense
+    </h2>
+    <p>
+     Para esta práctica deberá analizar una muestra que es utilizado para entrenamiento forense digital dirigido hacia los agentes de la Agencia Nacional de Seguridad NSA Cybersecurity (https://www.nsa.gov/Cybersecurity/) y las diferentes fuerzas del orden en el mundo.
+    </p>
+    <p>
+     El escenario se integra por 31 preguntas de análisis, de los cuales deberá únicamente responder los que a continuación se proporcionan.
+    </p>
+    <h3>
+     Escenario
+    </h3>
+    <p>
+     El 20/09/04, una computadora portátil Dell CPi, número de serie VLQLW, fue encontrada abandonada junto con una tarjeta PCMCIA inalámbrica y una antena externa 802.11b casera.
+    </p>
+    <p>
+     Se sospecha que esta computadora fue utilizada con fines de piratería, aunque no se puede vincular a un sospechoso de piratería, G=r=e=g S=c=h=a=r=d=t. (Los signos iguales son sólo para evitar que los rastreadores web indexen este nombre; no hay signos iguales en los archivos de imagen).
+    </p>
+    <p>
+     Schardt también recibe el apodo en línea de “Mr. Evil” y algunos de sus asociados han dicho que estacionaría su vehículo dentro del alcance de puntos de acceso inalámbricos (como Starbucks y otros hotspots de T-Mobile) donde luego interceptaría el tráfico de Internet, intentando obtener números de tarjetas de crédito, nombres de usuario y contraseñas.
+    </p>
+    <p>
+     Esta imagen de prueba requiere una variedad de habilidades para responder las preguntas dadas. Encuentre cualquier software de piratería, evidencia de su uso y cualquier dato que pueda haberse generado. Intente vincular la computadora al sospechoso, G=r=e=g S=c=h=a=r=d=t.
+    </p>
+    <p>
+     <strong>
+      Herramientas:
+     </strong>
+     Autopsy 4.23.1, imagen forense SCHARDT.001, reportes del sistema y artefactos de Windows.
+    </p>
+   </section>
+   <section class="card parcial-section" id="configuracion">
+    <h2>
+     1. Obtención de la imagen y creación del caso
+    </h2>
+    <p>
+     Imagen forense de entrenamiento compuesta por ocho partes:
+     <a href="https://cfreds-archive.nist.gov/Hacking_Case.html" rel="noopener noreferrer" target="_blank">
+      NIST CFReDS – Hacking Case
+     </a>
+     .
+    </p>
+    <p>
+     A continuación, ejecute Autopsy, seleccione “New Case”, configure el proyecto con los siguientes datos.
+    </p>
+    <p>
+     Case Name: INV01UPSLP.
+    </p>
+    <p>
+     Directorio Base: destino de directorio creado.
+    </p>
+    <p>
+     Después en la siguiente pestaña.
+    </p>
+    <p>
+     Number: 01
+    </p>
+    <p>
+     En la sección “Examiner”, introduzca sus credenciales.
+    </p>
+    <p>
+     Notes: Fraude (carding) Greg Schardt.
+    </p>
+    <p>
+     Cree una nueva organización con la siguiente información y seleccione la misma.
+    </p>
+    <p>
+     Organization Name: Universidad Politécnica de San Luis Potosí.
+    </p>
+    <p>
+     Name: CNO IV – Seguridad Informática.
+    </p>
+    <p>
+     Email: matricula@upslp.edu.mx
+    </p>
+    <p>
+     Phone: xxxxxx
+    </p>
+    <figure class="evidence-figure">
+     <a class="image-original" href="18Imagen1.png" rel="noopener noreferrer" target="_blank">
+      <img alt="Captura 1. Creación del caso INV01UPSLP en Autopsy 4.23.1." decoding="async" loading="lazy" src="18Imagen1.png"/>
+     </a>
+     <figcaption>
+      Captura 1. Creación del caso INV01UPSLP en Autopsy 4.23.1.
+      <a href="18Imagen1.png" rel="noopener noreferrer" target="_blank">
+       Abrir imagen completa
+      </a>
+     </figcaption>
+    </figure>
+    <figure class="evidence-figure">
+     <a class="image-original" href="18Imagen2.png" rel="noopener noreferrer" target="_blank">
+      <img alt="Captura 2. Información del examinador y de la organización." decoding="async" loading="lazy" src="18Imagen2.png"/>
+     </a>
+     <figcaption>
+      Captura 2. Información del examinador y de la organización.
+      <a href="18Imagen2.png" rel="noopener noreferrer" target="_blank">
+       Abrir imagen completa
+      </a>
+     </figcaption>
+    </figure>
+    <p>
+     Una vez finalizado el proceso de configuración, el programa iniciará a procesar la estructura base del proyecto, posteriormente observará una pestaña en la que deberá seleccionar “Generate new host name base don data source name”.
+    </p>
+   </section>
+   <section class="card parcial-section" id="origen">
+    <h2>
+     2. Selección del origen de datos
+    </h2>
+    <p>
+     En la venta siguiente seleccione “Disk Image or VM File Files”.
+    </p>
+    <p>
+     <strong>
+      ¿A qué se refiere el tipo de origen “Logical Files”?
+     </strong>
+    </p>
+    <p>
+     Respuesta: Permite incorporar archivos y carpetas seleccionados, sin analizar necesariamente una imagen completa de disco.
+    </p>
+    <p>
+     <strong>
+      ¿A qué se refiere el tipo de origen “Local Disk”?
+     </strong>
+    </p>
+    <p>
+     Respuesta: Permite seleccionar y examinar una unidad de almacenamiento física conectada al equipo.
+    </p>
+    <figure class="evidence-figure">
+     <a class="image-original" href="18Imagen3.png" rel="noopener noreferrer" target="_blank">
+      <img alt="Captura 3. Selección del tipo de origen Disk Image or VM File." decoding="async" loading="lazy" src="18Imagen3.png"/>
+     </a>
+     <figcaption>
+      Captura 3. Selección del tipo de origen Disk Image or VM File.
+      <a href="18Imagen3.png" rel="noopener noreferrer" target="_blank">
+       Abrir imagen completa
+      </a>
+     </figcaption>
+    </figure>
+   </section>
+   <section class="card parcial-section" id="importacion">
+    <h2>
+     3. Importación y procesamiento de la imagen
+    </h2>
+    <p>
+     En la ventana siguiente seleccione la ubicación dónde se encuentran los ficheros que serán analizados:
+    </p>
+    <figure class="evidence-figure">
+     <a class="image-original" href="18Imagen4.png" rel="noopener noreferrer" target="_blank">
+      <img alt="Captura 4. Ruta de SCHARDT.001, zona horaria de importación y tamaño de sector." decoding="async" loading="lazy" src="18Imagen4.png"/>
+     </a>
+     <figcaption>
+      Captura 4. Ruta de SCHARDT.001, zona horaria de importación y tamaño de sector.
+      <a href="18Imagen4.png" rel="noopener noreferrer" target="_blank">
+       Abrir imagen completa
+      </a>
+     </figcaption>
+    </figure>
+    <p>
+     Se seleccionaron los módulos de análisis visibles en la configuración y se inició la importación de la evidencia en Autopsy.
+    </p>
+    <figure class="evidence-figure">
+     <a class="image-original" href="18Imagen5.png" rel="noopener noreferrer" target="_blank">
+      <img alt="Captura 5. Configuración de los módulos de análisis seleccionados." decoding="async" loading="lazy" src="18Imagen5.png"/>
+     </a>
+     <figcaption>
+      Captura 5. Configuración de los módulos de análisis seleccionados.
+      <a href="18Imagen5.png" rel="noopener noreferrer" target="_blank">
+       Abrir imagen completa
+      </a>
+     </figcaption>
+    </figure>
+    <figure class="evidence-figure">
+     <a class="image-original" href="18Imagen6.png" rel="noopener noreferrer" target="_blank">
+      <img alt="Captura 6. Procesamiento e importación de la imagen forense." decoding="async" loading="lazy" src="18Imagen6.png"/>
+     </a>
+     <figcaption>
+      Captura 6. Procesamiento e importación de la imagen forense.
+      <a href="18Imagen6.png" rel="noopener noreferrer" target="_blank">
+       Abrir imagen completa
+      </a>
+     </figcaption>
+    </figure>
+    <figure class="evidence-figure">
+     <a class="image-original" href="18Imagen7.png" rel="noopener noreferrer" target="_blank">
+      <img alt="Captura 7. Estructura de la imagen forense importada en el caso." decoding="async" loading="lazy" src="18Imagen7.png"/>
+     </a>
+     <figcaption>
+      Captura 7. Estructura de la imagen forense importada en el caso.
+      <a href="18Imagen7.png" rel="noopener noreferrer" target="_blank">
+       Abrir imagen completa
+      </a>
+     </figcaption>
+    </figure>
+   </section>
+   <section class="card parcial-section" id="hallazgos">
+    <h2>
+     Preguntas de análisis forense
+    </h2>
+    <p>
+     <strong>
+      ¿Cuál es el hash de la imagen? ¿Coinciden el hash de adquisición y verificación?
+     </strong>
+    </p>
+    <p class="pending-answer">
+     Pendiente de verificación en la evidencia.
+    </p>
+    <p>
+     <strong>
+      ¿Qué sistema operativo se utilizó en la computadora?
+     </strong>
+    </p>
+    <p>
+     Respuesta: Microsoft Windows XP, arquitectura x86 (32 bits).
+    </p>
+    <figure class="evidence-figure">
+     <a class="image-original" href="18Imagen8.png" rel="noopener noreferrer" target="_blank">
+      <img alt="Captura 8. Información del sistema operativo Windows XP." decoding="async" loading="lazy" src="18Imagen8.png"/>
+     </a>
+     <figcaption>
+      Captura 8. Información del sistema operativo Windows XP.
+      <a href="18Imagen8.png" rel="noopener noreferrer" target="_blank">
+       Abrir imagen completa
+      </a>
+     </figcaption>
+    </figure>
+    <p>
+     <strong>
+      ¿Cuándo fue la fecha de instalación?
+     </strong>
+    </p>
+    <p class="pending-answer">
+     Pendiente de verificación en la evidencia.
+    </p>
+    <p>
+     <strong>
+      ¿Cuál es la configuración de zona horaria?
+     </strong>
+    </p>
+    <p class="pending-answer">
+     Pendiente de verificación en la evidencia.
+    </p>
+    <p>
+     <strong>
+      ¿Quién es el propietario registrado?
+     </strong>
+    </p>
+    <p>
+     Respuesta: Greg Schardt.
+    </p>
+    <figure class="evidence-figure">
+     <a class="image-original" href="18Imagen9.png" rel="noopener noreferrer" target="_blank">
+      <img alt="Captura 9. Propietario registrado Greg Schardt y nombre del equipo." decoding="async" loading="lazy" src="18Imagen9.png"/>
+     </a>
+     <figcaption>
+      Captura 9. Propietario registrado Greg Schardt y nombre del equipo.
+      <a href="18Imagen9.png" rel="noopener noreferrer" target="_blank">
+       Abrir imagen completa
+      </a>
+     </figcaption>
+    </figure>
+    <p>
+     <strong>
+      ¿Cuál es el nombre de la cuenta de la computadora?
+     </strong>
+    </p>
+    <p>
+     Respuesta: N-1A9ODN6ZXK4LQ (nombre del equipo).
+    </p>
+    <p>
+     <strong>
+      ¿Cuál es el nombre de dominio principal?
+     </strong>
+    </p>
+    <p class="pending-answer">
+     Pendiente de verificación en la evidencia.
+    </p>
+    <p>
+     <strong>
+      ¿Cuándo fue la última fecha/hora registrada en que se apagó la computadora?
+     </strong>
+    </p>
+    <p class="pending-answer">
+     Pendiente de verificación en la evidencia.
+    </p>
+    <p>
+     <strong>
+      ¿Cuántas cuentas están registradas (número total)?
+     </strong>
+    </p>
+    <p class="pending-answer">
+     Pendiente de verificación en la evidencia.
+    </p>
+    <figure class="evidence-figure">
+     <a class="image-original" href="18Imagen10.png" rel="noopener noreferrer" target="_blank">
+      <img alt="Captura 10. Vista de cuentas identificadas por Autopsy, sin confirmar aún el número total del sistema." decoding="async" loading="lazy" src="18Imagen10.png"/>
+     </a>
+     <figcaption>
+      Captura 10. Vista de cuentas identificadas por Autopsy, sin confirmar aún el número total del sistema.
+      <a href="18Imagen10.png" rel="noopener noreferrer" target="_blank">
+       Abrir imagen completa
+      </a>
+     </figcaption>
+    </figure>
+   </section>
+   <section class="card parcial-section" id="conclusiones">
+    <h2>
+     Análisis de la evidencia y conclusión
+    </h2>
+    <p>
+     La imagen presenta Windows XP y el nombre de propietario Greg Schardt, coincidente con el mencionado en el escenario. En la lista de programas aparecen herramientas relacionadas con redes y contraseñas, como Ethereal, WinPcap, Network Stumbler, Look@LAN y Cain &amp; Abel. Estos hallazgos justifican examinar registros y archivos asociados; la sola presencia de los programas no demuestra su utilización delictiva.
+    </p>
+    <figure class="evidence-figure">
+     <a class="image-original" href="18Imagen11.png" rel="noopener noreferrer" target="_blank">
+      <img alt="Captura 11. Programas instalados identificados en la imagen forense." decoding="async" loading="lazy" src="18Imagen11.png"/>
+     </a>
+     <figcaption>
+      Captura 11. Programas instalados identificados en la imagen forense.
+      <a href="18Imagen11.png" rel="noopener noreferrer" target="_blank">
+       Abrir imagen completa
+      </a>
+     </figcaption>
+    </figure>
+    <h3>
+     Conclusión
+    </h3>
+    <p>
+     La evidencia analizada permitió identificar el sistema operativo, un propietario registrado, el nombre del equipo y varias herramientas relevantes para la investigación. No se incluyen valores de hash, fecha de instalación, zona horaria del sistema, dominio, último apagado ni recuento definitivo de cuentas mientras no se disponga de capturas que los confirmen.
+    </p>
+    <p>
+     <strong>
+      Referencia:
+     </strong>
+     <a href="https://medium.com/@sshekhar01/cfreds-project-hacking-case-challenge-writeup-6a52883eac0b" rel="noopener noreferrer" target="_blank">
+      CFReDS Project Hacking Case Challenge Writeup
+     </a>
+     .
+    </p>
+   </section>
+   <section class="card parcial-section" id="documento">
+    <h2>
+     Reporte completo de la actividad
+    </h2>
+    <p>
+     Consulta o descarga el reporte original en PDF.
+    </p>
+    <div class="buttons-row">
+     <a class="btn-evidence" href="Reporte_actividad18.pdf" rel="noopener noreferrer" target="_blank">
+      Ver reporte PDF completo
+     </a>
+     <a class="btn-evidence" download="" href="Reporte_actividad18.pdf">
+      Descargar reporte PDF
+     </a>
+    </div>
+    <iframe class="pdf-viewer" loading="lazy" src="Reporte_actividad18.pdf" title="Vista previa del reporte PDF de la actividad 18">
+    </iframe>
+   </section>
+  </main>
+  <footer class="final-navigation">
+   <p>
+    Portafolio de actividades · Informática forense
+   </p>
+   <div class="buttons-row">
+    <a class="btn-evidence" href="index.html">
+     Regresar al portafolio
+    </a>
+    <a class="btn-evidence" href="#inicio">
+     Volver arriba ↑
+    </a>
+   </div>
+  </footer>
+ </body>
 </html>
