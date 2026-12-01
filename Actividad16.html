@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Actividad 16 | La verdad en los bits</title><link rel="stylesheet" href="style.css"><style>
+    :root { scroll-behavior: smooth; }
+    .act16-container { max-width: 1100px; margin-inline: auto; padding: 1rem; }
+    .act16-page .report-main { max-width: 1120px; margin: 0 auto; padding: 1rem; }
+    .act16-page .card { margin-bottom: 1.6rem; }
+    .act16-page .report-navigation ul { display: flex; flex-wrap: wrap; gap: .65rem; list-style: none; padding: 0; }
+    .act16-page .report-navigation li { margin: 0; }
+    .act16-page .report-navigation a { display: inline-block; padding: .35rem .7rem; }
+    .act16-page .lab-meta { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; }
+    .act16-page .act16-back-link { display:inline-flex; align-items:center; gap:.45rem; padding:.7rem 1rem; margin:.7rem 0 1.1rem; border:1px solid currentColor; border-radius:.55rem; text-decoration:none; font-weight:700; line-height:1.35; transition:background-color .15s ease, transform .15s ease; }
+    .act16-page .act16-back-link:hover { background:rgba(127,127,127,.15); transform:translateY(-1px); }
+    .act16-page .act16-back-link:focus-visible { outline:3px solid #f4b442; outline-offset:3px; }
+    .act16-page .section-heading { display:flex; gap:.8rem; align-items:center; flex-wrap:wrap; }
+    .act16-page .section-heading h2 { margin: .5rem 0; }
+    .act16-page .technical-info { white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; }
+    .act16-page .command-list pre { overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; padding: .85rem; border-radius: .45rem; }
+    .act16-page .evidence-figure { margin: 1.35rem 0; }
+    .act16-page .image-placeholder { display:flex; flex-direction:column; gap:.8rem; align-items:center; justify-content:center; padding:1rem; border:1px dashed #8895a8; border-radius: .55rem; min-height:180px; }
+    .act16-page .image-placeholder img { display:block; max-width:100% !important; height:auto !important; max-height:none !important; width:auto !important; object-fit:contain !important; object-position:center; border-radius: .3rem; }
+    .act16-page .image-placeholder img[hidden] { display: none !important; }
+    .act16-page .image-placeholder.image-ready { min-height: 0; }
+    .act16-page .image-placeholder.image-ready .placeholder-text { display:none; }
+    .act16-page .placeholder-text { display:flex; flex-direction:column; align-items:center; gap:.4rem; text-align:center; }
+    .act16-page .placeholder-text code { font-size:.85rem; }
+    .act16-page .placeholder-icon { font-size:2.15rem; opacity:.55; }
+    .act16-page .evidence-figure figcaption { font-size:.91rem; margin-top:.5rem; }
+    .act16-page .question-text { margin-top: 1rem; }
+    .act16-page .process-result { margin: 1rem 0; }
+    .act16-page .pdf-viewer { display:block; width:100%; min-height: 520px; border:1px solid #97a1b2; border-radius:.5rem; }
+    .act16-page .buttons-row { display:flex; gap:.75rem; flex-wrap:wrap; margin: 1rem 0; }
+    .act16-page .buttons-row a { padding: .65rem .9rem; display:inline-block; }
+    .act16-page section { scroll-margin-top:1.5rem; }
+    @media (max-width:650px) {
+      .act16-page .pdf-viewer { min-height:390px; }
+      .act16-page .report-navigation a { padding:.3rem .5rem; }
+      .act16-page .act16-container { padding:.75rem; }
+    }
+  
+.act16-page .evidence-figure img {display:block; width:auto !important; max-width:100% !important; height:auto !important; max-height:none !important; object-fit:contain !important; margin-inline:auto;} .act16-page .evidence-figure a {display:block;}
+</style></head>
+<body class="act16-page"><header class="site-header"><div class="header-content act16-container">
+<a class="btn-inicio act16-back-link" href="index.html">← Regresar al portafolio principal</a>
+<a class="btn-inicio act16-back-link" href="indice.html">Índice de actividades</a>
+<p class="eyebrow">Portafolio · Tercer parcial · Informática forense</p><span class="lab-badge">Actividad 16</span><h1 class="header-title">La verdad en los bits: adquisición forense con FTK Imager</h1><p>Adquisición de evidencia digital mediante una imagen bit a bit y verificación de integridad.</p><div class="lab-meta"><span><strong>Alumno:</strong> Isaac Elihu Ríos de la Tejera</span><span><strong>Matrícula:</strong> 184642</span><span><strong>Fecha:</strong> 08/11/2026</span><span><strong>Herramienta:</strong> FTK Imager 4.3.1.1</span></div><nav class="report-navigation" aria-label="Navegación del reporte"><ul><li><a href="#contexto">Contexto</a></li><li><a href="#herramienta">Herramienta</a></li><li><a href="#procedimiento">Procedimiento</a></li><li><a href="#preguntas">Preguntas</a></li><li><a href="#resultados">Resultados</a></li><li><a href="#conclusion">Conclusión</a></li><li><a href="#documento">Reporte PDF</a></li></ul></nav></div></header><main class="report-main">
+<section class="card parcial-section" id="contexto"><h2>Parte I. Adquisición de evidencia mediante imagen forense bit a bit</h2>
+<p>El análisis forense digital es un conjunto de técnicas de recopilación y exhaustivo peritaje de datos para entender la naturaleza de un ataque.</p>
+<p>El análisis forense digital se define como un conjunto de técnicas de recopilación y exhaustivo peritaje de datos, la cual sin modificación alguna podría ser utilizada para responder en algún tipo de incidente en un marco legal. Un incidente es un evento en donde las políticas de seguridad de un sistema se ven corrompidas, siendo entonces el objetivo entender la naturaleza del ataque.</p>
+<p>Usualmente es divido en cinco fases que nos ayudan a mantener un estudio estructurado, facilitando la verificabilidad, la reproducibilidad del análisis.</p>
+<p>1.	Adquisición. En esta fase se obtienen copias de la información que se sospecha que puede estar vinculada con algún incidente. De este modo, hay que evitar modificar cualquier tipo de dato utilizando siempre copias bit a bit con las herramientas y dispositivos adecuados.</p>
+<p>2.	Preservación.</p>
+<p>3.	Análisis.</p>
+<p>4.	Documentación.</p>
+<p>5.	Presentación.</p>
+<p>Asegurando preservar la muestra en estado original y siempre trabajando sobre copias realizadas bit a bit, lograremos ir alineados a las metodologías estandarizadas internacionales, las cuales nos darán pie a presentar nuestros resultados con un soporte legal ante alguna Institución que lo requiera.</p>
+<p>Como parte del equipo de especialistas en el Laboratorio de Informática Forense, se le ha solicitado la adquisición del material digital para su posterior análisis.</p>
+<p>Instrucciones: Detalle el proceso a través de capturas de pantallas.</p>
+</section>
+<section class="card parcial-section" id="herramienta"><h2>Herramienta: FTK Imager</h2>
+<p>FTK Imager es una herramienta forense digital gratuita desarrollada por AccessData, una empresa de software de seguridad. Es una herramienta muy útil en la investigación forense digital, ya que permite crear imágenes forenses de dispositivos de almacenamiento, como discos duros, dispositivos USB o tarjetas de memoria, entre otros.</p>
+<p>Con FTK Imager, los investigadores pueden hacer una copia exacta de un dispositivo de almacenamiento, incluyendo todos los datos, archivos y metadatos almacenados en el dispositivo. Esta imagen forense se puede utilizar para analizar el contenido del dispositivo en un entorno seguro y controlado, sin correr el riesgo de modificar o alterar los datos originales.</p>
+<p>Proceda a completar el formulario de descarga para obtener la última versión de FTK, a través del siguiente enlace: https://www.exterro.com/</p>
+<p>Una vez en la página de inicio, deberá dirigirse al menú superior en el apartado “Products”, después en la sección de “Digital Forensics” haga clic en el enlace “FTK Imager”.</p>
+<p>Acceda al formulario de descarga haciendo clic en la leyenda “Download FTK Imager Now”.</p>
+<p>Ejecute como administrador el instalador de nombre: AccessData_FTK_Imager_4.7.1.exe, continúe con el proceso a través de la guía de instalación.</p>
+<p>Una vez instalado el sistema, proceda a ejecutar una instancia del mismo. Deberá de observar lo siguiente:</p>
+<figure class="evidence-figure"><a class="image-original" href="16Imagen1.png" target="_blank" rel="noopener"><img src="16Imagen1.png" alt="Captura 1. Pantalla principal de FTK Imager 4.3.1.1." loading="lazy"></a><figcaption>Captura 1. Pantalla principal de FTK Imager 4.3.1.1.</figcaption></figure>
+</section>
+<section class="card parcial-section" id="procedimiento"><h2>Procedimiento de adquisición</h2>
+<p>Proceda a realizar la adquisición del material digital, para ello deberá introducir una memoria USB a su ordenador la cual fungirá como evidencia, es preciso mencionar que para este proceso es indispensable un bloqueador de escritura, para este fin se omitirá su uso.</p>
+<p>A continuación seleccione: “Create Disk Image..” desde el menú contextual de File.</p>
+<figure class="evidence-figure"><a class="image-original" href="16Imagen2.png" target="_blank" rel="noopener"><img src="16Imagen2.png" alt="Captura 2. Selección del origen: Physical Drive." loading="lazy"></a><figcaption>Captura 2. Selección del origen: Physical Drive.</figcaption></figure>
+<p>Una vez que observe la pestaña de “Select Source”, asegúrese de seleccionar “Physical Drive” y haga clic en siguiente.</p>
+<p>Después en el selector de dispositivos, deberá señalar la evidencia del cual se obtendrá una copia bit a bit, para esta práctica será la memoria USB que ha introducido anteriormente.</p>
+<p>Observé el siguiente ejemplo;</p>
+<figure class="evidence-figure"><a class="image-original" href="16Imagen3.png" target="_blank" rel="noopener"><img src="16Imagen3.png" alt="Captura 3. Selección de la unidad física General UDisk USB Device (8 GB)." loading="lazy"></a><figcaption>Captura 3. Selección de la unidad física General UDisk USB Device (8 GB).</figcaption></figure>
+<p>Cuando este seguro de haber seleccionado correctamente el dispositivo de adquisición, haga clic en Finish y a continuación configure los parámetros de destino (dónde se almacenará la evidencia), para ello haga clic en “Add…”, proceda a seleccionar el formato deseado (para esta práctica utilizaremos un formato crudo de lectura universal identificado como dd).</p>
+<figure class="evidence-figure"><a class="image-original" href="16Imagen4.png" target="_blank" rel="noopener"><img src="16Imagen4.png" alt="Captura 4. Formato seleccionado para la imagen: Raw (dd)." loading="lazy"></a><figcaption>Captura 4. Formato seleccionado para la imagen: Raw (dd).</figcaption></figure>
+<p>Configure los parámetros de información de evidencia con los siguientes datos.</p>
+<p>Case Number: InfoCrim-01_21.11.2023</p>
+<p>Evidence Number: 00 (Original Adq).</p>
+<p>Unique Description: CNO IV - análisis de incidente de fraude bancario.</p>
+<p>Examiner: Su nombre completo iniciando por apellido.</p>
+<p>Notes: Adquisición realizada en LIF de la UPSLP.</p>
+<figure class="evidence-figure"><a class="image-original" href="16Imagen5.png" target="_blank" rel="noopener"><img src="16Imagen5.png" alt="Captura 5. Información del caso y del examinador." loading="lazy"></a><figcaption>Captura 5. Información del caso y del examinador.</figcaption></figure>
+<p>Después seleccione la carpeta de destino, se recomienda crear una Nueva Carpeta con el nombre “InfoCrim13” en el Escritorio.</p>
+<p>En la sección de “Image Filename” deberá ingresar el nombre del archivo de evidencia que se generará sin incluir la extensión, para este caso será: infocrim_ApAmN.</p>
+<p>Dónde Ap, es su apellido paterno, Am; su apellido materno y N es su nombre.</p>
+<figure class="evidence-figure"><a class="image-original" href="16Imagen6.png" target="_blank" rel="noopener"><img src="16Imagen6.png" alt="Captura 6. Destino de la imagen en la carpeta InfoCrim13." loading="lazy"></a><figcaption>Captura 6. Destino de la imagen en la carpeta InfoCrim13.</figcaption></figure>
+<p>Una vez concluida su configuración haga clic en Start.</p>
+<figure class="evidence-figure"><a class="image-original" href="16Imagen7.png" target="_blank" rel="noopener"><img src="16Imagen7.png" alt="Captura 7. Adquisición de la imagen forense en progreso." loading="lazy"></a><figcaption>Captura 7. Adquisición de la imagen forense en progreso.</figcaption></figure>
+</section>
+<section class="card parcial-section" id="preguntas"><h2>Preguntas y respuestas</h2>
+<p>Proporcione las marcas de tiempo del proceso de adquisición de material digital (no olvide anexar captura de pantalla).</p>
+<p>Hora de inicio de adquisición en LIF (desde la selección del item hasta hacer clic en Start):</p>
+<p class="process-result"><strong>Respuesta:</strong> Aproximadamente a las 23:21 h del 08/11/2026.</p>
+<p>Hora de término de adquisición:</p>
+<p class="process-result"><strong>Respuesta:</strong> Aproximadamente a las 23:25 h del 08/11/2026.</p>
+<p>Tiempo transcurrido:</p>
+<p class="process-result"><strong>Respuesta:</strong> Aproximadamente 4 minutos. Horarios estimados con las capturas.</p>
+<p>¿Qué tipo de formato se refiere el Raw (dd)?</p>
+<p class="process-result"><strong>Respuesta:</strong> Es una imagen forense cruda, con copia bit a bit y sin compresión.</p>
+<p>¿Qué tipo de formato se refiere el E01?</p>
+<p class="process-result"><strong>Respuesta:</strong> Es un formato de evidencia forense que admite compresión y metadatos del caso.</p>
+<p>¿Cuál es la diferencia entre un formato SMART y un formato E01?</p>
+<p class="process-result"><strong>Respuesta:</strong> SMART (S01) y E01 guardan evidencia en contenedores diferentes; su estructura y compatibilidad no son iguales.</p>
+</section>
+<section class="card parcial-section" id="resultados"><h2>Resultados y verificación</h2>
+<p>Al finalizar todo este procedimiento se presentan algunos resultados finales, presente los resultados en formato de texto y captura de pantalla.</p>
+<figure class="evidence-figure"><a class="image-original" href="16Imagen8.png" target="_blank" rel="noopener"><img src="16Imagen8.png" alt="Captura 8. Verificación: coinciden MD5 y SHA-1; no hay bloques defectuosos." loading="lazy"></a><figcaption>Captura 8. Verificación: coinciden MD5 y SHA-1; no hay bloques defectuosos.</figcaption></figure>
+<p>Resultado: MD5 y SHA-1 con verificación «Match»; no se encontraron bloques defectuosos.</p>
+<p>Sectores copiados.</p>
+<p class="process-result"><strong>Respuesta:</strong> 15,728,640 sectores (512 bytes por sector).</p>
+<p>Hash MD5.</p>
+<p class="process-result"><strong>Respuesta:</strong> 89bc0f411c2e4b84d4fee9cc951cdc0f</p>
+<p>Hash SHA-1.</p>
+<p class="process-result"><strong>Respuesta:</strong> a5299cf49618b90f193e7ae9fbbc84f3af9ae62d</p>
+<p>¿Cuántos archivos fueron generados?</p>
+<figure class="evidence-figure"><a class="image-original" href="16Imagen9.png" target="_blank" rel="noopener"><img src="16Imagen9.png" alt="Captura 9. Archivos RDIE.001 y RDIE.001.txt generados." loading="lazy"></a><figcaption>Captura 9. Archivos RDIE.001 y RDIE.001.txt generados.</figcaption></figure>
+<p class="process-result"><strong>Respuesta:</strong> Dos archivos: RDIE.001 (imagen) y RDIE.001.txt (registro).</p>
+<p>En el mismo directorio o unidad donde se ha creado la imagen forense, se encontrará un archivo de texto con el mismo nombre de la imagen forese creada (formato txt), en el cual reside toda la información detallada del proceso realizado.</p>
+<p>Tome captura de pantalla de este item y anexe el archivo al envío de esta práctica.</p>
+<figure class="evidence-figure"><a class="image-original" href="16Imagen10.png" target="_blank" rel="noopener"><img src="16Imagen10.png" alt="Captura 10. Registro de adquisición RDIE.001.txt abierto en Bloc de notas." loading="lazy"></a><figcaption>Captura 10. Registro de adquisición RDIE.001.txt abierto en Bloc de notas.</figcaption></figure>
+<p class="process-result"><strong>Respuesta:</strong> Se revisó el archivo RDIE.001.txt, que registra el origen, la información del caso y los valores hash.</p>
+<p>Observación: se empleó una USB General UDisk de 8 GB. El nombre real de la imagen fue RDIE, distinto del patrón de nombre sugerido en el instructivo.</p>
+</section>
+<section class="card parcial-section" id="conclusion"><h2>Análisis final</h2>
+<p>Análisis final. La imagen se obtuvo en formato Raw (dd) y su integridad se verificó con MD5 y SHA-1. La evidencia podrá analizarse después sin trabajar directamente sobre la USB original.</p>
+</section>
+<section class="card parcial-section" id="documento"><h2>Reporte de la actividad 16</h2><div class="buttons-row"><a class="btn-inicio act16-back-link" href="Reporte_actividad16.pdf" target="_blank" rel="noopener">Ver reporte PDF</a><a class="btn-inicio act16-back-link" href="Reporte_actividad16.pdf" download>Descargar reporte PDF</a></div><object class="pdf-viewer" data="Reporte_actividad16.pdf" type="application/pdf"><p><a href="Reporte_actividad16.pdf">Abrir el reporte PDF</a></p></object></section><a class="btn-inicio act16-back-link" href="index.html">← Regresar al portafolio principal</a></main></body></html>
