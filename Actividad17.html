@@ -16,6 +16,9 @@
     .act17-page .report-navigation li { margin: 0; }
     .act17-page .report-navigation a { display: inline-block; padding: .35rem .7rem; }
     .act17-page .lab-meta { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; }
+    .act17-page .act17-back-link { display:inline-flex; align-items:center; gap:.45rem; padding:.7rem 1rem; margin:.7rem 0 1.1rem; border:1px solid currentColor; border-radius:.55rem; text-decoration:none; font-weight:700; line-height:1.35; transition:background-color .15s ease, transform .15s ease; }
+    .act17-page .act17-back-link:hover { background:rgba(127,127,127,.15); transform:translateY(-1px); }
+    .act17-page .act17-back-link:focus-visible { outline:3px solid #f4b442; outline-offset:3px; }
     .act17-page .section-heading { display:flex; gap:.8rem; align-items:center; flex-wrap:wrap; }
     .act17-page .section-heading h2 { margin: .5rem 0; }
     .act17-page .technical-info { white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; }
@@ -46,6 +49,7 @@
 <body class="act17-page">
   <header class="site-header">
     <div class="header-content act17-container">
+      <a class="btn-inicio act17-back-link" href="index.html" aria-label="Regresar al portafolio principal">← Regresar al portafolio principal</a>
       <p class="eyebrow">Portafolio · Informática forense · Análisis de memoria volátil</p>
       <span class="lab-badge">Actividad 17</span>
       <h1 class="header-title">La memoria del crimen: extracción de evidencia de un volcado RAM</h1>
@@ -101,12 +105,12 @@
   <div class="section-heading"><span class="lab-badge">Ejercicio 01</span><h2>Fecha y hora del volcado de memoria</h2></div>
   <p class="question-text"><strong>Identifique la marca de tiempo local para el volcado de memoria.</strong></p><div class="command-list"><p><strong>Comando(s) utilizado(s):</strong></p><pre class="technical-info"><code>volatility.exe -f &quot;OtterCTF.zip\OtterCTF.vmem&quot; imageinfo</code></pre></div><p class="question-text"><strong>¿Cuál es su análisis respecto al resultado obtenido en “Image local date and time”?</strong></p><p><strong>Resultado:</strong> 04/08/2018 a las 22:34:22, zona horaria UTC+03:00. El tiempo UTC mostrado fue 19:34:22.</p><p><strong>Análisis:</strong> la marca de tiempo local establece una referencia temporal para comparar los procesos y conexiones recuperados. No debe confundirse con la fecha de modificación del archivo.</p><figure class="evidence-figure evidence-item">
   <div class="image-placeholder">
-    <img src="imagenes/17Imagen1.png" alt="Evidencia 1. Resultado de imageinfo — Captura original completa, sin recorte." loading="lazy" decoding="async" onload="this.parentElement.classList.add('image-ready')" onerror="this.hidden=true" />
+    <img src="17Imagen1.png" alt="Evidencia 1. Resultado de imageinfo — Captura original completa, sin recorte." loading="lazy" decoding="async" onload="this.parentElement.classList.add('image-ready')" onerror="this.hidden=true" />
     <div class="placeholder-text">
       <span class="placeholder-icon" aria-hidden="true">▧</span>
       <strong>Espacio reservado para la captura 1</strong>
       <span>Marca temporal y perfil sugerido</span>
-      <code>imagenes/17Imagen1.png</code>
+      <code>17Imagen1.png</code>
     </div>
   </div>
   <figcaption>Evidencia 1. Resultado de imageinfo — Captura original completa, sin recorte.</figcaption>
@@ -117,12 +121,12 @@
   <div class="section-heading"><span class="lab-badge">Ejercicio 02</span><h2>Sistema operativo y arquitectura</h2></div>
   <p class="question-text"><strong>Identifique el Sistema Operativo y arquitectura que el cibercriminal ha utilizado.</strong></p><div class="command-list"><p><strong>Comando(s) utilizado(s):</strong></p><pre class="technical-info"><code>volatility.exe -f &quot;OtterCTF.zip\OtterCTF.vmem&quot; imageinfo</code></pre><pre class="technical-info"><code>volatility.exe -f &quot;OtterCTF.zip\OtterCTF.vmem&quot; --profile=Win7SP1x64 pslist</code></pre></div><p><strong>Resultado:</strong> el perfil principal sugerido es Win7SP1x64: Windows 7 Service Pack 1, arquitectura de 64 bits. El análisis muestra dos procesadores.</p><p><strong>Análisis:</strong> se validó la compatibilidad práctica del perfil al recuperar correctamente la lista de procesos con pslist.</p><figure class="evidence-figure evidence-item">
   <div class="image-placeholder">
-    <img src="imagenes/17Imagen2.png" alt="Evidencia 2. Listado de procesos con el perfil Win7SP1x64 — Captura original completa, sin recorte." loading="lazy" decoding="async" onload="this.parentElement.classList.add('image-ready')" onerror="this.hidden=true" />
+    <img src="17Imagen2.png" alt="Evidencia 2. Listado de procesos con el perfil Win7SP1x64 — Captura original completa, sin recorte." loading="lazy" decoding="async" onload="this.parentElement.classList.add('image-ready')" onerror="this.hidden=true" />
     <div class="placeholder-text">
       <span class="placeholder-icon" aria-hidden="true">▧</span>
       <strong>Espacio reservado para la captura 2</strong>
       <span>Procesos recuperados con Win7SP1x64</span>
-      <code>imagenes/17Imagen2.png</code>
+      <code>17Imagen2.png</code>
     </div>
   </div>
   <figcaption>Evidencia 2. Listado de procesos con el perfil Win7SP1x64 — Captura original completa, sin recorte.</figcaption>
@@ -133,24 +137,24 @@
   <div class="section-heading"><span class="lab-badge">Ejercicio 03</span><h2>Contraseña del perfil de usuario</h2></div>
   <p class="question-text"><strong>¿Cuál es la contraseña del perfil del cibercriminal quién se presume utilizaba el ordenador pues el inicio de sesión se encontraba visible cuando el sistema en vivo estaba en ejecución?</strong></p><div class="command-list"><p><strong>Comando(s) utilizado(s):</strong></p><pre class="technical-info"><code>volatility.exe -f &quot;OtterCTF.zip\OtterCTF.vmem&quot; --profile=Win7SP1x64 hashdump</code></pre><pre class="technical-info"><code>volatility.exe -f &quot;OtterCTF.zip\OtterCTF.vmem&quot; --profile=Win7SP1x64 lsadump</code></pre></div><p><strong>Resultado:</strong> se identificó la cuenta Rick (RID 1000). En los secretos LSA se recuperó DefaultPassword con el valor MortyIsReallyAnOtter.</p><p><strong>Análisis:</strong> hashdump mostró hashes de cuentas locales y lsadump permitió recuperar la contraseña almacenada en DefaultPassword. El hallazgo de esa credencial no demuestra por sí solo su uso efectivo en una sesión.</p><figure class="evidence-figure evidence-item">
   <div class="image-placeholder">
-    <img src="imagenes/17Imagen3.png" alt="Evidencia 3A. Hashes de las cuentas locales — Captura original completa, sin recorte." loading="lazy" decoding="async" onload="this.parentElement.classList.add('image-ready')" onerror="this.hidden=true" />
+    <img src="17Imagen3.png" alt="Evidencia 3A. Hashes de las cuentas locales — Captura original completa, sin recorte." loading="lazy" decoding="async" onload="this.parentElement.classList.add('image-ready')" onerror="this.hidden=true" />
     <div class="placeholder-text">
       <span class="placeholder-icon" aria-hidden="true">▧</span>
       <strong>Espacio reservado para la captura 3</strong>
       <span>Cuentas y hashes NT</span>
-      <code>imagenes/17Imagen3.png</code>
+      <code>17Imagen3.png</code>
     </div>
   </div>
   <figcaption>Evidencia 3A. Hashes de las cuentas locales — Captura original completa, sin recorte.</figcaption>
 </figure>
 <figure class="evidence-figure evidence-item">
   <div class="image-placeholder">
-    <img src="imagenes/17Imagen4.png" alt="Evidencia 3B. Secreto DefaultPassword recuperado — Captura original completa, sin recorte." loading="lazy" decoding="async" onload="this.parentElement.classList.add('image-ready')" onerror="this.hidden=true" />
+    <img src="17Imagen4.png" alt="Evidencia 3B. Secreto DefaultPassword recuperado — Captura original completa, sin recorte." loading="lazy" decoding="async" onload="this.parentElement.classList.add('image-ready')" onerror="this.hidden=true" />
     <div class="placeholder-text">
       <span class="placeholder-icon" aria-hidden="true">▧</span>
       <strong>Espacio reservado para la captura 4</strong>
       <span>Secreto LSA DefaultPassword</span>
-      <code>imagenes/17Imagen4.png</code>
+      <code>17Imagen4.png</code>
     </div>
   </div>
   <figcaption>Evidencia 3B. Secreto DefaultPassword recuperado — Captura original completa, sin recorte.</figcaption>
@@ -161,12 +165,12 @@
   <div class="section-heading"><span class="lab-badge">Ejercicio 04</span><h2>Dirección IP del sistema</h2></div>
   <p class="question-text"><strong>Identifique el direccionamiento IP que fue utilizado por el cibercriminal al momento de atacar el sistema local.</strong></p><div class="command-list"><p><strong>Comando(s) utilizado(s):</strong></p><pre class="technical-info"><code>volatility.exe -f &quot;OtterCTF.zip\OtterCTF.vmem&quot; --profile=Win7SP1x64 netscan</code></pre></div><p><strong>Resultado:</strong> 192.168.202.131 es la dirección IPv4 local que aparece asociada a conexiones de distintos procesos.</p><p><strong>Análisis:</strong> se trata de una IP privada del equipo analizado. Por sí misma no identifica la IP pública utilizada para acceder a Internet ni demuestra que se haya producido un ataque.</p><figure class="evidence-figure evidence-item">
   <div class="image-placeholder">
-    <img src="imagenes/17Imagen5.png" alt="Evidencia 4. Direccionamiento local en netscan — Captura original completa, sin recorte." loading="lazy" decoding="async" onload="this.parentElement.classList.add('image-ready')" onerror="this.hidden=true" />
+    <img src="17Imagen5.png" alt="Evidencia 4. Direccionamiento local en netscan — Captura original completa, sin recorte." loading="lazy" decoding="async" onload="this.parentElement.classList.add('image-ready')" onerror="this.hidden=true" />
     <div class="placeholder-text">
       <span class="placeholder-icon" aria-hidden="true">▧</span>
       <strong>Espacio reservado para la captura 5</strong>
       <span>Dirección IP local</span>
-      <code>imagenes/17Imagen5.png</code>
+      <code>17Imagen5.png</code>
     </div>
   </div>
   <figcaption>Evidencia 4. Direccionamiento local en netscan — Captura original completa, sin recorte.</figcaption>
@@ -177,12 +181,12 @@
   <div class="section-heading"><span class="lab-badge">Ejercicio 05</span><h2>Registro del sistema</h2></div>
   <p class="question-text"><strong>Visualice las llaves del Registro del Sistema disponibles.</strong></p><p class="question-text"><strong>¿Por qué es de utilidad conocer el Registro del Sistema del dispositivo comprometido?</strong></p><div class="command-list"><p><strong>Comando(s) utilizado(s):</strong></p><pre class="technical-info"><code>volatility.exe -f &quot;OtterCTF.zip\OtterCTF.vmem&quot; --profile=Win7SP1x64 hivelist</code></pre></div><p><strong>Resultado:</strong> se recuperaron hives SYSTEM, HARDWARE, SECURITY, SOFTWARE, DEFAULT y SAM, además de NTUSER.DAT y UsrClass.dat correspondientes al usuario Rick.</p><p><strong>Respuesta:</strong> el Registro permite examinar configuraciones, usuarios, servicios y programas. Es útil para reconstruir el entorno del dispositivo e identificar rastros de modificaciones o actividad sospechosa.</p><figure class="evidence-figure evidence-item">
   <div class="image-placeholder">
-    <img src="imagenes/17Imagen6.png" alt="Evidencia 5. Hives del Registro de Windows — Captura original completa, sin recorte." loading="lazy" decoding="async" onload="this.parentElement.classList.add('image-ready')" onerror="this.hidden=true" />
+    <img src="17Imagen6.png" alt="Evidencia 5. Hives del Registro de Windows — Captura original completa, sin recorte." loading="lazy" decoding="async" onload="this.parentElement.classList.add('image-ready')" onerror="this.hidden=true" />
     <div class="placeholder-text">
       <span class="placeholder-icon" aria-hidden="true">▧</span>
       <strong>Espacio reservado para la captura 6</strong>
       <span>Archivos del Registro de Windows</span>
-      <code>imagenes/17Imagen6.png</code>
+      <code>17Imagen6.png</code>
     </div>
   </div>
   <figcaption>Evidencia 5. Hives del Registro de Windows — Captura original completa, sin recorte.</figcaption>
@@ -193,12 +197,12 @@
   <div class="section-heading"><span class="lab-badge">Ejercicio 06</span><h2>Nombre de la computadora</h2></div>
   <p class="question-text"><strong>Identifique el nombre del ordenador del cibercriminal </strong></p><div class="command-list"><p><strong>Comando(s) utilizado(s):</strong></p><pre class="technical-info"><code>volatility.exe -f &quot;OtterCTF.zip\OtterCTF.vmem&quot; --profile=Win7SP1x64 envars | findstr /i &quot;COMPUTERNAME&quot;</code></pre></div><p><strong>Resultado:</strong> WIN-LO6FAF3DTFE.</p><p><strong>Análisis:</strong> el nombre de equipo aparece de forma consistente en variables de entorno de varios procesos y permite relacionar el ordenador con las demás evidencias.</p><figure class="evidence-figure evidence-item">
   <div class="image-placeholder">
-    <img src="imagenes/17Imagen7.png" alt="Evidencia 6. Nombre del equipo en COMPUTERNAME — Captura original completa, sin recorte." loading="lazy" decoding="async" onload="this.parentElement.classList.add('image-ready')" onerror="this.hidden=true" />
+    <img src="17Imagen7.png" alt="Evidencia 6. Nombre del equipo en COMPUTERNAME — Captura original completa, sin recorte." loading="lazy" decoding="async" onload="this.parentElement.classList.add('image-ready')" onerror="this.hidden=true" />
     <div class="placeholder-text">
       <span class="placeholder-icon" aria-hidden="true">▧</span>
       <strong>Espacio reservado para la captura 7</strong>
       <span>Variable COMPUTERNAME</span>
-      <code>imagenes/17Imagen7.png</code>
+      <code>17Imagen7.png</code>
     </div>
   </div>
   <figcaption>Evidencia 6. Nombre del equipo en COMPUTERNAME — Captura original completa, sin recorte.</figcaption>
@@ -209,12 +213,12 @@
   <div class="section-heading"><span class="lab-badge">Ejercicio 07</span><h2>Tres procesos relevantes</h2></div>
   <p class="question-text"><strong>Identifique tres procesos que considere importante del cual el cibercriminal haya iniciado la ejecución del software.</strong></p><div class="command-list"><p><strong>Comando(s) utilizado(s):</strong></p><pre class="technical-info"><code>volatility.exe -f &quot;OtterCTF.zip\OtterCTF.vmem&quot; --profile=Win7SP1x64 pslist | findstr /i &quot;BitTorrent LunarMS chrome&quot;</code></pre></div><div class="process-result"><h3>Proceso A: ¿Por qué considera que es importante?</h3><p>BitTorrent.exe (PID 2836): software P2P cuyo uso es pertinente a la hipótesis de transferencia de archivos por Torrent. Su presencia no prueba por sí sola una conducta ilícita.</p></div><div class="process-result"><h3>Proceso B: ¿Por qué considera que es importante?</h3><p>LunarMS.exe (PID 708): proceso vinculado a una conexión remota que se analizó mediante netscan; su nombre coincide con el indicio sobre servidores Lunar del planteamiento.</p></div><div class="process-result"><h3>Proceso C: ¿Por qué considera que es importante?</h3><p>chrome.exe (PID 4076): navegador que puede contener rastros de correo, sitios web o redes sociales relevantes para investigar actividad en línea.</p></div><figure class="evidence-figure evidence-item">
   <div class="image-placeholder">
-    <img src="imagenes/17Imagen8.png" alt="Evidencia 7. Tres procesos y sus identificadores — Captura original completa, sin recorte." loading="lazy" decoding="async" onload="this.parentElement.classList.add('image-ready')" onerror="this.hidden=true" />
+    <img src="17Imagen8.png" alt="Evidencia 7. Tres procesos y sus identificadores — Captura original completa, sin recorte." loading="lazy" decoding="async" onload="this.parentElement.classList.add('image-ready')" onerror="this.hidden=true" />
     <div class="placeholder-text">
       <span class="placeholder-icon" aria-hidden="true">▧</span>
       <strong>Espacio reservado para la captura 8</strong>
       <span>BitTorrent, LunarMS y Chrome</span>
-      <code>imagenes/17Imagen8.png</code>
+      <code>17Imagen8.png</code>
     </div>
   </div>
   <figcaption>Evidencia 7. Tres procesos y sus identificadores — Captura original completa, sin recorte.</figcaption>
@@ -225,24 +229,24 @@
   <div class="section-heading"><span class="lab-badge">Ejercicio 08</span><h2>Conexión remota y geolocalización</h2></div>
   <p class="question-text"><strong>Identifique el direccionamiento IP que conecta al servidor malicioso.</strong></p><div class="command-list"><p><strong>Comando(s) utilizado(s):</strong></p><pre class="technical-info"><code>volatility.exe -f &quot;OtterCTF.zip\OtterCTF.vmem&quot; --profile=Win7SP1x64 netscan | findstr /i &quot;LunarMS&quot;</code></pre></div><p class="question-text"><strong>¿Cuál fue el puerto que utilizó además de la dirección IP?</strong></p><p><strong>Resultado:</strong> 77.102.199.102 es la IP remota, con puerto remoto 7575; la conexión partía de 192.168.202.131:49530 y estaba en estado CLOSED. Proceso LunarMS.exe, PID 708.</p><p class="question-text"><strong>¿Cuál es la ubicación posible del atacante (https://www.geolocation.com/es)?</strong></p><p><strong>Resultado de la consulta visual:</strong> la captura de geolocalización muestra un mapa centrado en Londres, Reino Unido. Como no incluye la IP consultada, no basta para atribuir esa ubicación a 77.102.199.102.</p><p><strong>Análisis:</strong> el registro recuperado evidencia una conexión remota asociada a LunarMS.exe, pero no confirma que el servidor fuera malicioso o que la ubicación mostrada corresponda a una persona.</p><figure class="evidence-figure evidence-item">
   <div class="image-placeholder">
-    <img src="imagenes/17Imagen9.png" alt="Evidencia 8A. Conexión vinculada a LunarMS.exe — Captura original completa, sin recorte." loading="lazy" decoding="async" onload="this.parentElement.classList.add('image-ready')" onerror="this.hidden=true" />
+    <img src="17Imagen9.png" alt="Evidencia 8A. Conexión vinculada a LunarMS.exe — Captura original completa, sin recorte." loading="lazy" decoding="async" onload="this.parentElement.classList.add('image-ready')" onerror="this.hidden=true" />
     <div class="placeholder-text">
       <span class="placeholder-icon" aria-hidden="true">▧</span>
       <strong>Espacio reservado para la captura 9</strong>
       <span>Conexión de LunarMS.exe</span>
-      <code>imagenes/17Imagen9.png</code>
+      <code>17Imagen9.png</code>
     </div>
   </div>
   <figcaption>Evidencia 8A. Conexión vinculada a LunarMS.exe — Captura original completa, sin recorte.</figcaption>
 </figure>
 <figure class="evidence-figure evidence-item">
   <div class="image-placeholder">
-    <img src="imagenes/17Imagen10.png" alt="Evidencia 8B. Página y mapa mostrado por geolocation.com — Captura original completa, sin recorte." loading="lazy" decoding="async" onload="this.parentElement.classList.add('image-ready')" onerror="this.hidden=true" />
+    <img src="17Imagen10.png" alt="Evidencia 8B. Página y mapa mostrado por geolocation.com — Captura original completa, sin recorte." loading="lazy" decoding="async" onload="this.parentElement.classList.add('image-ready')" onerror="this.hidden=true" />
     <div class="placeholder-text">
       <span class="placeholder-icon" aria-hidden="true">▧</span>
       <strong>Espacio reservado para la captura 10</strong>
       <span>Mapa de geolocalización (no concluyente)</span>
-      <code>imagenes/17Imagen10.png</code>
+      <code>17Imagen10.png</code>
     </div>
   </div>
   <figcaption>Evidencia 8B. Página y mapa mostrado por geolocation.com — Captura original completa, sin recorte.</figcaption>
@@ -253,12 +257,12 @@
   <div class="section-heading"><span class="lab-badge">Ejercicio 09</span><h2>Correos electrónicos y navegador</h2></div>
   <p class="question-text"><strong>Identifique los correos electrónicos que el cibercriminal utilizó para llevar a cabo los ataques de ingeniería social.</strong></p><div class="command-list"><p><strong>Comando(s) utilizado(s):</strong></p><pre class="technical-info"><code>strings64.exe -accepteula -n 6 &quot;OtterCTF.zip\OtterCTF.vmem&quot; &gt; &quot;Resultados\cadenas.txt&quot;</code></pre><pre class="technical-info"><code>findstr /i /c:&quot;@mail.com&quot; /c:&quot;@gmail.com&quot; &quot;Resultados\cadenas.txt&quot;</code></pre></div><p class="question-text"><strong>¿Cuáles fueron los correos empleados?</strong></p><p>Se encontraron, entre otras, RickoPicko@mail.com, rickopicko@gmail.com, bugzreportz@gmail.com, report@gmail.com, post0001@gmail.com y actualspyrep@gmail.com.</p><p class="question-text"><strong>¿Desde qué plataforma y navegador fueron abiertos estos correos electrónicos?</strong></p><p>En las cadenas recuperadas se identificaron el correo RickoPicko@mail.com y los datos de navegador Chrome versión 68.0. La dirección se asocia con mail.com; la captura no demuestra cuáles correos se enviaron ni si se usaron para ataques.</p><p><strong>Análisis:</strong> la memoria contiene cadenas vinculadas al usuario Rick y al navegador Chrome. Se requieren mensajes, encabezados y fechas para atribuir actividad concreta de ingeniería social.</p><figure class="evidence-figure evidence-item">
   <div class="image-placeholder">
-    <img src="imagenes/17Imagen11.png" alt="Evidencia 9. Direcciones de correo y datos de navegador recuperados — Captura original completa, sin recorte." loading="lazy" decoding="async" onload="this.parentElement.classList.add('image-ready')" onerror="this.hidden=true" />
+    <img src="17Imagen11.png" alt="Evidencia 9. Direcciones de correo y datos de navegador recuperados — Captura original completa, sin recorte." loading="lazy" decoding="async" onload="this.parentElement.classList.add('image-ready')" onerror="this.hidden=true" />
     <div class="placeholder-text">
       <span class="placeholder-icon" aria-hidden="true">▧</span>
       <strong>Espacio reservado para la captura 11</strong>
       <span>Correos y datos de Chrome</span>
-      <code>imagenes/17Imagen11.png</code>
+      <code>17Imagen11.png</code>
     </div>
   </div>
   <figcaption>Evidencia 9. Direcciones de correo y datos de navegador recuperados — Captura original completa, sin recorte.</figcaption>
@@ -269,48 +273,48 @@
   <div class="section-heading"><span class="lab-badge">Ejercicio 10</span><h2>Proceso 3720 y cartera Bitcoin</h2></div>
   <p class="question-text"><strong>Después de un análisis exhaustivo, se obtuvo un indicio de interés, se trata del proceso 3720, el cuál fue ejecutado en el ordenador vulnerado, dicho proceso indica una ejecución falsa de un programa, sin embargo, oculta un mensaje malicioso. </strong></p><p class="question-text"><strong>Identifique pues la cartera del monedero cripto a dónde presuntamente son enviado los recursos del rescate.</strong></p><div class="command-list"><p><strong>Comando(s) utilizado(s):</strong></p><pre class="technical-info"><code>volatility.exe -f &quot;OtterCTF.zip\OtterCTF.vmem&quot; --profile=Win7SP1x64 dlllist -p 3720</code></pre><pre class="technical-info"><code>volatility.exe -f &quot;OtterCTF.zip\OtterCTF.vmem&quot; --profile=Win7SP1x64 memdump -p 3720 -D &quot;Extracciones&quot;</code></pre><pre class="technical-info"><code>strings64.exe -u -n 6 &quot;Extracciones\3720.dmp&quot; &gt; &quot;Resultados\3720_unicode.txt&quot;</code></pre><pre class="technical-info"><code>findstr /i /c:&quot;1MmpEmeb&quot; /c:&quot;bitcoin&quot; /c:&quot;ransom&quot; &quot;Resultados\3720_unicode.txt&quot;</code></pre></div><p><strong>Resultado:</strong> el proceso 3720 se identificó como vmware-tray.exe en C:\Users\Rick\AppData\Local\Temp\RarSFX0\vmware-tray.exe. memdump permitió recuperar 3720.dmp; Strings extrajo una nota de rescate con el texto “This is Ransomware. It locks your files until you pay for them.”</p><p class="question-text"><strong>¿Cuál es la cartera de criptomoneda?</strong></p><p class="technical-info"><code>1MmpEmebJkqXG8nQv4cjJSmxZQFVmFo63M</code></p><p class="question-text"><strong>¿Dicha cartea se encuentra reportada en listas negras de BTC black (https://btcblack.it/index.cgi/verify)?</strong></p><p>No se pudo determinar con la evidencia fotográfica aportada: la última captura corresponde a la página descriptiva de Bitcoin RBL y muestra un ejemplo DNS, no una consulta de esta cartera en particular. Por tanto, el estado de reporte permanece sin confirmar.</p><p><strong>Análisis:</strong> la dirección Bitcoin y el mensaje de rescate sí se recuperaron del proceso. No se observaron datos suficientes para afirmar si la dirección recibió pagos o está actualmente incorporada en una lista negra.</p><figure class="evidence-figure evidence-item">
   <div class="image-placeholder">
-    <img src="imagenes/17Imagen12.png" alt="Evidencia 10A. Ruta y bibliotecas del proceso 3720 — Captura original completa, sin recorte." loading="lazy" decoding="async" onload="this.parentElement.classList.add('image-ready')" onerror="this.hidden=true" />
+    <img src="17Imagen12.png" alt="Evidencia 10A. Ruta y bibliotecas del proceso 3720 — Captura original completa, sin recorte." loading="lazy" decoding="async" onload="this.parentElement.classList.add('image-ready')" onerror="this.hidden=true" />
     <div class="placeholder-text">
       <span class="placeholder-icon" aria-hidden="true">▧</span>
       <strong>Espacio reservado para la captura 12</strong>
       <span>Ruta del proceso 3720</span>
-      <code>imagenes/17Imagen12.png</code>
+      <code>17Imagen12.png</code>
     </div>
   </div>
   <figcaption>Evidencia 10A. Ruta y bibliotecas del proceso 3720 — Captura original completa, sin recorte.</figcaption>
 </figure>
 <figure class="evidence-figure evidence-item">
   <div class="image-placeholder">
-    <img src="imagenes/17Imagen13.png" alt="Evidencia 10B. Extracción de memoria mediante memdump — Captura original completa, sin recorte." loading="lazy" decoding="async" onload="this.parentElement.classList.add('image-ready')" onerror="this.hidden=true" />
+    <img src="17Imagen13.png" alt="Evidencia 10B. Extracción de memoria mediante memdump — Captura original completa, sin recorte." loading="lazy" decoding="async" onload="this.parentElement.classList.add('image-ready')" onerror="this.hidden=true" />
     <div class="placeholder-text">
       <span class="placeholder-icon" aria-hidden="true">▧</span>
       <strong>Espacio reservado para la captura 13</strong>
       <span>Extracción 3720.dmp</span>
-      <code>imagenes/17Imagen13.png</code>
+      <code>17Imagen13.png</code>
     </div>
   </div>
   <figcaption>Evidencia 10B. Extracción de memoria mediante memdump — Captura original completa, sin recorte.</figcaption>
 </figure>
 <figure class="evidence-figure evidence-item">
   <div class="image-placeholder">
-    <img src="imagenes/17Imagen14.png" alt="Evidencia 10C. Dirección Bitcoin y nota de ransomware — Captura original completa, sin recorte." loading="lazy" decoding="async" onload="this.parentElement.classList.add('image-ready')" onerror="this.hidden=true" />
+    <img src="17Imagen14.png" alt="Evidencia 10C. Dirección Bitcoin y nota de ransomware — Captura original completa, sin recorte." loading="lazy" decoding="async" onload="this.parentElement.classList.add('image-ready')" onerror="this.hidden=true" />
     <div class="placeholder-text">
       <span class="placeholder-icon" aria-hidden="true">▧</span>
       <strong>Espacio reservado para la captura 14</strong>
       <span>Mensaje de ransomware y dirección Bitcoin</span>
-      <code>imagenes/17Imagen14.png</code>
+      <code>17Imagen14.png</code>
     </div>
   </div>
   <figcaption>Evidencia 10C. Dirección Bitcoin y nota de ransomware — Captura original completa, sin recorte.</figcaption>
 </figure>
 <figure class="evidence-figure evidence-item">
   <div class="image-placeholder">
-    <img src="imagenes/17Imagen15.png" alt="Evidencia 10D. Página informativa de BTC Black (consulta no concluyente) — Captura original completa, sin recorte." loading="lazy" decoding="async" onload="this.parentElement.classList.add('image-ready')" onerror="this.hidden=true" />
+    <img src="17Imagen15.png" alt="Evidencia 10D. Página informativa de BTC Black (consulta no concluyente) — Captura original completa, sin recorte." loading="lazy" decoding="async" onload="this.parentElement.classList.add('image-ready')" onerror="this.hidden=true" />
     <div class="placeholder-text">
       <span class="placeholder-icon" aria-hidden="true">▧</span>
       <strong>Espacio reservado para la captura 15</strong>
       <span>Página descriptiva BTC Black (sin verificación)</span>
-      <code>imagenes/17Imagen15.png</code>
+      <code>17Imagen15.png</code>
     </div>
   </div>
   <figcaption>Evidencia 10D. Página informativa de BTC Black (consulta no concluyente) — Captura original completa, sin recorte.</figcaption>
@@ -344,7 +348,7 @@
     </section>
 
     <nav class="final-navigation" aria-label="Volver a la navegación">
-      <a class="btn-inicio" href="index.html">Volver al portafolio</a>
+      <a class="btn-inicio act17-back-link" href="index.html">← Regresar al portafolio principal</a>
       <a class="btn-inicio" href="#contexto">Volver arriba</a>
     </nav>
   </main>
