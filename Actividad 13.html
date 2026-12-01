@@ -1,11 +1,143 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Actividad 13 | Red Team Report</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .act13 figure { margin: 1.5rem 0; }
+    .act13 figure img { display: block; width: 100%; height: auto; object-fit: contain; border-radius: 8px; }
+    .act13 figcaption { margin-top: .6rem; line-height: 1.6; }
+    .act13 .table-scroll { overflow-x: auto; }
+    .act13 table { width: 100%; border-collapse: collapse; min-width: 720px; }
+    .act13 th, .act13 td { padding: .75rem; border: 1px solid var(--border, #64748b); text-align: left; vertical-align: top; }
+    .act13 .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1rem 0; }
+  </style>
 </head>
-<body>
-    
+<body class="act13">
+  <header class="site-header" id="inicio">
+    <div class="header-content">
+      <div class="header-title">
+        <p class="eyebrow">Universidad Politécnica de San Luis Potosí</p>
+        <h1>Actividad 13</h1>
+        <h2>Red Team Report: pentesting de My File Server 1</h2>
+        <p class="header-summary">Seguridad Informática · Parcial 2 · Pentesting</p>
+      </div>
+      <div class="lab-badge"><span>Alumno</span><strong>Isaac Elihu Ríos de la Tejera</strong><span>Matrícula: 184642</span></div>
+    </div>
+<nav aria-label="Navegación"><ul><li><a href="index.html">Portafolio principal</a></li><li><a href="indice.html#parcial2">Regresar al índice</a></li><li><a href="#desarrollo">Desarrollo</a></li><li><a href="#hallazgos">Hallazgos</a></li><li><a href="#entregables">Entregables</a></li></ul></nav>
+  </header>
+  <main class="report-main">
+    <section class="card">
+      <h2>Executive Summary (resumen ejecutivo)</h2>
+      <p>Se evaluó la máquina virtual My File Server 1 en un entorno académico aislado. Las evidencias muestran exposición de una contraseña por HTTP, un recurso SMB con lectura y escritura sin autenticación, FTP anónimo reportado y una transferencia autenticada a un archivo de autorización SSH. Se estima un riesgo general ALTO (valoración cualitativa propia), por el potencial impacto sobre la confidencialidad e integridad. No se acredita una sesión SSH exitosa, acceso root remoto ni afectación real de servicios.</p>
+    </section>
+    <section class="card">
+      <h2>Alcance (scope)</h2>
+      <p>Objetivo: My File Server 1, IP 192.168.56.105. Plataforma de evaluación: Kali Linux y Oracle VirtualBox, red solo anfitrión. Fecha de las evidencias: 1 de octubre de 2026. Quedan fuera de alcance los equipos externos a la práctica y cualquier prueba destructiva.</p>
+    </section>
+    <section class="card">
+      <h2>Metodología aplicada</h2>
+      <p>Organización de la evidencia en fases de reconocimiento, enumeración, explotación y post-explotación, alineada conceptualmente con PTES y OWASP. Se emplearon Nmap, SMBMap, Nikto, navegador web, FTP y herramientas SSH. La valoración de riesgo es cualitativa, no una puntuación CVSS. Los resultados del escáner se distinguen de las verificaciones directas.</p>
+    </section>
+    <section class="card" id="desarrollo">
+      <h2>Desarrollo y evidencias</h2>
+      <figure>
+        <a href="13Imagen1.png" target="_blank" rel="noopener"><img src="13Imagen1.png" alt="Configuración de Kali Linux" loading="lazy"></a>
+        <figcaption><strong>Figura 1. Configuración de Kali Linux.</strong> El adaptador 1 se configuró en modo solo anfitrión, con cable virtual conectado. El resumen muestra otro adaptador del mismo tipo.</figcaption>
+      </figure>
+      <figure>
+        <a href="13Imagen2.png" target="_blank" rel="noopener"><img src="13Imagen2.png" alt="Configuración de My File Server 1" loading="lazy"></a>
+        <figcaption><strong>Figura 2. Configuración de My File Server 1.</strong> La máquina objetivo utiliza la misma red solo anfitrión. La configuración permite realizar la práctica sin conectar el servidor vulnerable directamente a la red física.</figcaption>
+      </figure>
+      <figure>
+        <a href="13Imagen3.png" target="_blank" rel="noopener"><img src="13Imagen3.png" alt="Descubrimiento de equipos" loading="lazy"></a>
+        <figcaption><strong>Figura 3. Descubrimiento de equipos.</strong> El reconocimiento ARP identificó cinco direcciones en la red 192.168.56.0/24. La MAC de 192.168.56.105 coincide con la de la máquina objetivo.</figcaption>
+      </figure>
+      <figure>
+        <a href="13Imagen4.png" target="_blank" rel="noopener"><img src="13Imagen4.png" alt="Escaneo de puertos y versiones" loading="lazy"></a>
+        <figcaption><strong>Figura 4. Escaneo de puertos y versiones.</strong> Nmap detectó ocho puertos TCP abiertos: 21, 22, 80, 111, 445, 2049, 2121 y 20048. Se observaron FTP, SSH, HTTP, RPC, Samba y NFS.</figcaption>
+      </figure>
+      <figure>
+        <a href="13Imagen5.png" target="_blank" rel="noopener"><img src="13Imagen5.png" alt="Enumeración avanzada" loading="lazy"></a>
+        <figcaption><strong>Figura 5. Enumeración avanzada.</strong> El escaneo Nmap identificó acceso FTP anónimo, un directorio pub señalado como escribible y el método HTTP TRACE. También mostró información de RPC y NFS.</figcaption>
+      </figure>
+      <figure>
+        <a href="13Imagen6.png" target="_blank" rel="noopener"><img src="13Imagen6.png" alt="Pruebas de autenticación FTP" loading="lazy"></a>
+        <figcaption><strong>Figura 6. Pruebas de autenticación FTP.</strong> Los servicios FTP de los puertos 21 y 2121 respondieron, pero los intentos con el usuario kali fueron rechazados (530). No constituyen evidencia de acceso exitoso.</figcaption>
+      </figure>
+      <figure>
+        <a href="13Imagen7.png" target="_blank" rel="noopener"><img src="13Imagen7.png" alt="Enumeración SMB y servicio web" loading="lazy"></a>
+        <figcaption><strong>Figura 7. Enumeración SMB y servicio web.</strong> SMBMap informó permisos READ, WRITE sobre smbdata en una sesión nula. El navegador confirmó que el sitio My File Server estaba accesible por HTTP.</figcaption>
+      </figure>
+      <figure>
+        <a href="13Imagen8.png" target="_blank" rel="noopener"><img src="13Imagen8.png" alt="Análisis web con Nikto" loading="lazy"></a>
+        <figcaption><strong>Figura 8. Análisis web con Nikto.</strong> Nikto señaló configuraciones inseguras, cabeceras ausentes y el archivo readme.txt. El navegador confirmó que dicho archivo expone una contraseña en texto claro; no se reproduce en el texto del informe.</figcaption>
+      </figure>
+      <figure>
+        <a href="13Imagen9.png" target="_blank" rel="noopener"><img src="13Imagen9.png" alt="Resultados de Nikto y generación de clave" loading="lazy"></a>
+        <figcaption><strong>Figura 9. Resultados de Nikto y generación de clave.</strong> Nikto concluyó con 13 elementos reportados y 16 errores. Se generó localmente un par de claves ED25519; este hecho por sí solo no acredita acceso remoto.</figcaption>
+      </figure>
+      <figure>
+        <a href="13Imagen10.png" target="_blank" rel="noopener"><img src="13Imagen10.png" alt="Transferencia mediante FTP" loading="lazy"></a>
+        <figcaption><strong>Figura 10. Transferencia mediante FTP.</strong> La sesión FTP del usuario smbuser fue aceptada y se registró una transferencia de 91 bytes a un archivo de autorización SSH. La captura termina con un comando SSH escrito, sin mostrar su resultado.</figcaption>
+      </figure>
+      <figure>
+        <a href="13Imagen11.png" target="_blank" rel="noopener"><img src="13Imagen11.png" alt="Compatibilidad de Samba" loading="lazy"></a>
+        <figcaption><strong>Figura 11. Compatibilidad de Samba.</strong> Se observa la edición del archivo smb.conf en Kali para permitir NT1. Es un ajuste del cliente de laboratorio; no demuestra por sí mismo que el servidor requiera SMBv1.</figcaption>
+      </figure>
+    </section>
+    <section class="card">
+      <h2>Reconocimiento</h2>
+      <p>Se configuró la red virtual y se identificó el servidor mediante descubrimiento ARP y correlación de su dirección MAC. Evidencias 1 a 3.</p>
+    </section>
+    <section class="card">
+      <h2>Enumeración</h2>
+      <p>Se realizó un inventario de servicios con Nmap y se revisaron las superficies FTP, SMB y HTTP. La enumeración web detectó configuraciones débiles y contenido sensible. Evidencias 4 a 9.</p>
+    </section>
+    <section class="card">
+      <h2>Explotación</h2>
+      <p>Se verificó la exposición de un archivo web con una contraseña y se documentó una transferencia exitosa mediante FTP autenticado. SMBMap reportó permisos de lectura y escritura en un recurso compartido mediante sesión nula. No se demostró una escritura real sobre ese recurso. Evidencias 7, 8 y 10.</p>
+    </section>
+    <section class="card">
+      <h2>Escalada de privilegios y post-explotación</h2>
+      <p>No demostradas. La elevación a root que aparece en Kali es local, no en el servidor objetivo. La captura 10 acredita la transferencia de un archivo, pero no el resultado de la conexión SSH ni privilegios remotos. Se documenta la limitación sin atribuir un compromiso total al servidor.</p>
+    </section>
+    <section class="card">
+      <h2>Análisis de impacto (modelo CIA)</h2>
+      <p>Confidencialidad: alta, por la exposición de credenciales y posible acceso a archivos. Integridad: alta, por permisos de escritura y cambios potenciales en archivos de autenticación. Disponibilidad: media, por la posibilidad de alteración o pérdida de archivos; no se observó una interrupción real. Estas consecuencias son escenarios de riesgo, no incidentes comprobados.</p>
+    </section>
+    <section class="card">
+      <h2>Recomendaciones técnicas</h2>
+      <p>Priorizar la rotación de credenciales, retirar archivos sensibles del sitio, restringir SMB y FTP, proteger archivos de autenticación, migrar a canales cifrados, aplicar actualizaciones y configuraciones seguras, y verificar las correcciones con un nuevo escaneo autorizado.</p>
+    </section>
+    <section class="card">
+      <h2>Conclusión</h2>
+      <p>La evaluación permitió documentar debilidades importantes en la exposición de servicios y el control de acceso. La prioridad es eliminar accesos inseguros y proteger las credenciales, seguida de una validación técnica de las medidas. La evidencia disponible no permite afirmar escalada de privilegios ni compromiso total.</p>
+    </section>
+    <section class="card" id="hallazgos">
+      <h2>Tabla de hallazgos</h2>
+      <p>Valoración cualitativa; no se empleó CVSS.</p>
+      <div class="table-scroll"><table><thead><tr><th scope="col">ID</th><th scope="col">Vulnerabilidad</th><th scope="col">Severidad</th><th scope="col">Figura</th><th scope="col">Impacto</th><th scope="col">Recomendación</th></tr></thead><tbody>
+        <tr><td>H-01</td><td>Contraseña expuesta por HTTP</td><td>Alta</td><td>8</td><td>Posible acceso no autorizado y exposición de datos.</td><td>Retirar el archivo, rotar la contraseña y revisar registros.</td></tr>
+        <tr><td>H-02</td><td>Recurso SMB escribible sin autenticación</td><td>Alta</td><td>7</td><td>Posible lectura, modificación o eliminación de archivos.</td><td>Eliminar acceso invitado, restringir ACL y exigir autenticación.</td></tr>
+        <tr><td>H-03</td><td>FTP anónimo y directorio escribible reportado</td><td>Alta</td><td>5</td><td>Posible carga o lectura no autorizada.</td><td>Desactivar FTP anónimo y limitar permisos; migrar a SFTP.</td></tr>
+        <tr><td>H-04</td><td>Escritura de archivo de autorización SSH vía FTP</td><td>Alta</td><td>10</td><td>Posible acceso persistente a la cuenta; sesión SSH no verificada.</td><td>Impedir escritura vía FTP en archivos de autenticación; auditar claves.</td></tr>
+        <tr><td>H-05</td><td>FTP y HTTP sin cifrado</td><td>Media</td><td>5, 7, 8, 10</td><td>Posible interceptación de datos o credenciales.</td><td>Usar SFTP y HTTPS; retirar servicios en claro.</td></tr>
+        <tr><td>H-06</td><td>Configuración HTTP débil y software antiguo</td><td>Media</td><td>4, 5, 8, 9</td><td>Mayor superficie de ataque; versiones requieren validación de parches.</td><td>Deshabilitar TRACE e índices innecesarios; aplicar cabeceras y parches.</td></tr>
+      </tbody></table></div>
+    </section>
+    <section class="card" id="entregables">
+      <h2>Entregables</h2>
+      <div class="actions">
+        <a class="btn-evidence" href="Reporte_actividad13.pdf" download>Descargar reporte PDF</a>
+        <a class="btn-evidence" href="Presentacion_actividad13.pptx" download>Descargar presentación</a>
+        <a class="btn-evidence" href="indice.html#parcial2">Regresar al índice</a>
+        <a class="btn-evidence" href="index.html">Portafolio principal</a>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><p>UPSLP · Seguridad Informática · 2026</p></footer>
 </body>
 </html>
